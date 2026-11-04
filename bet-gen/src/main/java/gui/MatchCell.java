@@ -30,7 +30,7 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     headerBox.setAlignment(Pos.CENTER_LEFT);
 
                     Label bar = new Label("│");
-                    bar.setStyle("-fx-text-fill: #2dd4bf; -fx-font-size: 16px; -fx-font-weight: 900;");
+                    bar.setStyle("-fx-text-fill: #b91c1c; -fx-font-size: 16px; -fx-font-weight: 900;");
 
                     Label headerLabel = new Label(title);
                     headerLabel.getStyleClass().add("header-text");
@@ -241,13 +241,13 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     bottomRow.setAlignment(Pos.CENTER_LEFT);
 
                     Label bttsLabel = new Label("BTTS: " + bttsPercent + "%");
-                    bttsLabel.setStyle("-fx-text-fill: #2dd4bf; -fx-font-weight: 800; -fx-font-size: 11px;");
+                    bttsLabel.setStyle("-fx-text-fill: #f87171; -fx-font-weight: 800; -fx-font-size: 11px;");
 
                     StackPane miniBarBg = new StackPane();
-                    miniBarBg.setStyle("-fx-background-color: #0b1517; -fx-background-radius: 3px; -fx-min-height: 5px; -fx-max-height: 5px; -fx-min-width: 90px; -fx-max-width: 90px;");
+                    miniBarBg.setStyle("-fx-background-color: #1a0f12; -fx-background-radius: 3px; -fx-min-height: 5px; -fx-max-height: 5px; -fx-min-width: 90px; -fx-max-width: 90px;");
 
                     Region fill = new Region();
-                    String barColor = bttsPercent >= 60 ? "#00f5b8" : (bttsPercent <= 45 ? "#ef4444" : "#f59e0b");
+                    String barColor = bttsPercent >= 60 ? "#dc2626" : (bttsPercent <= 45 ? "#52525b" : "#d97706");
                     fill.setStyle("-fx-background-color: " + barColor + "; -fx-background-radius: 3px; -fx-min-height: 5px; -fx-max-height: 5px;");
                     double barWidth = Math.max(6, (bttsPercent / 100.0) * 90);
                     fill.setMinWidth(barWidth);
@@ -292,7 +292,7 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     statusBox.getStyleClass().add(isInfo ? "download-info" : "download-warn");
 
                     Label tag = new Label(isInfo ? "[INFO]" : "[WARNING]");
-                    tag.setStyle(isInfo ? "-fx-text-fill: #2dd4bf; -fx-font-weight: 900; -fx-font-size: 11px;" : "-fx-text-fill: #ef4444; -fx-font-weight: 900; -fx-font-size: 11px;");
+                    tag.setStyle(isInfo ? "-fx-text-fill: #f87171; -fx-font-weight: 900; -fx-font-size: 11px;" : "-fx-text-fill: #ef4444; -fx-font-weight: 900; -fx-font-size: 11px;");
 
                     Label msgLabel = new Label(message);
                     msgLabel.getStyleClass().add("download-message-text");
@@ -305,7 +305,7 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                 else {
                     setGraphic(null);
                     setText(item);
-                    setStyle("-fx-text-fill: #78999e; -fx-font-size: 12px; -fx-padding: 4 10;");
+                    setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 12px; -fx-padding: 4 10;");
                 }
             }
         };

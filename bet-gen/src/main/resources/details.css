@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SCORIFY THEME - MATCH DETAILS & ANALYTICS STYLESHEET
-   Frosted Glass KPI Cards, Dual-Sided Mint Bars & Circular Form Tokens
+   BET GENERATOR - MATCH DETAILS & ANALYTICS STYLESHEET
+   Frosted Glass KPI Cards, Dual-Sided Crimson Bars & Refined Form Tokens
    ========================================================================== */
 
 /* Main Container */
@@ -11,11 +11,11 @@
 
 /* Back Navigation Button */
 .back-button {
-    -fx-background-color: #101c1f;
-    -fx-border-color: #1a3134;
+    -fx-background-color: #161113;
+    -fx-border-color: #2b171c;
     -fx-border-radius: 10;
     -fx-background-radius: 10;
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-font-weight: 800;
     -fx-font-size: 12px;
     -fx-cursor: hand;
@@ -23,15 +23,15 @@
 }
 
 .back-button:hover {
-    -fx-background-color: #14282b;
-    -fx-border-color: #2dd4bf;
-    -fx-text-fill: #2dd4bf;
+    -fx-background-color: #221217;
+    -fx-border-color: #dc2626;
+    -fx-text-fill: #fca5a5;
 }
 
 /* Header Matchup Banner */
 .detail-header-box {
-    -fx-background-color: linear-gradient(to bottom right, #111c1e 0%, #091012 100%);
-    -fx-border-color: #1a2f32;
+    -fx-background-color: linear-gradient(to bottom right, #151012 0%, #0d0a0b 100%);
+    -fx-border-color: #27161a;
     -fx-border-width: 1;
     -fx-border-radius: 18;
     -fx-background-radius: 18;
@@ -40,7 +40,7 @@
 }
 
 .detail-date-label {
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #f87171;
     -fx-font-size: 11px;
     -fx-font-weight: 800;
     -fx-letter-spacing: 1.2px;
@@ -55,8 +55,8 @@
 
 /* --- KPI CARDS --- */
 .detail-kpi-card {
-    -fx-background-color: linear-gradient(to bottom right, #101c1f 0%, #091012 100%);
-    -fx-border-color: #1a3134;
+    -fx-background-color: linear-gradient(to bottom right, #140e10 0%, #0c090a 100%);
+    -fx-border-color: #2b171c;
     -fx-border-width: 1;
     -fx-border-radius: 16;
     -fx-background-radius: 16;
@@ -65,49 +65,49 @@
 }
 
 .detail-kpi-card:hover {
-    -fx-border-color: #2dd4bf;
+    -fx-border-color: #991b1b;
 }
 
 .kpi-title {
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 11px;
     -fx-font-weight: 800;
     -fx-letter-spacing: 1.5px;
 }
 
 .kpi-value-prob {
-    -fx-text-fill: #00f5b8;
+    -fx-text-fill: #f87171;
     -fx-font-size: 32px;
     -fx-font-weight: 900;
 }
 
 .kpi-subtext {
-    -fx-text-fill: #547276;
+    -fx-text-fill: #71717a;
     -fx-font-size: 11px;
     -fx-font-weight: 700;
 }
 
 /* Value Edge Badges */
 .edge-badge-profit {
-    -fx-background-color: #072e25;
-    -fx-border-color: #10b981;
+    -fx-background-color: #14532d;
+    -fx-border-color: #166534;
     -fx-border-width: 1;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
     -fx-padding: 6 14;
-    -fx-text-fill: #00f5b8;
+    -fx-text-fill: #86efac;
     -fx-font-weight: 900;
     -fx-font-size: 13px;
 }
 
 .edge-badge-loss {
-    -fx-background-color: #2d0e0e;
-    -fx-border-color: #ef4444;
+    -fx-background-color: #2b0e12;
+    -fx-border-color: #7f1d1d;
     -fx-border-width: 1;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
     -fx-padding: 6 14;
-    -fx-text-fill: #f87171;
+    -fx-text-fill: #fca5a5;
     -fx-font-weight: 900;
     -fx-font-size: 13px;
 }
@@ -117,15 +117,15 @@
     -fx-hgap: 30;
     -fx-vgap: 16;
     -fx-padding: 22 18;
-    -fx-background-color: linear-gradient(to bottom right, #101c1f 0%, #091012 100%);
-    -fx-border-color: #1a3134;
+    -fx-background-color: linear-gradient(to bottom right, #140e10 0%, #0c090a 100%);
+    -fx-border-color: #2b171c;
     -fx-border-width: 1;
     -fx-border-radius: 16;
     -fx-background-radius: 16;
 }
 
 .stats-row-label {
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 11px;
     -fx-font-weight: 800;
     -fx-letter-spacing: 1px;
@@ -138,14 +138,14 @@
 }
 
 .stat-bar-bg {
-    -fx-background-color: #0b1517;
+    -fx-background-color: #171013;
     -fx-min-height: 6;
     -fx-max-height: 6;
     -fx-background-radius: 3;
 }
 
 .stat-bar-fill {
-    -fx-background-color: linear-gradient(to right, #00f5b8, #10b981);
+    -fx-background-color: linear-gradient(to right, #991b1b, #dc2626);
     -fx-background-radius: 3;
     -fx-min-height: 6;
     -fx-max-height: 6;
@@ -153,8 +153,8 @@
 
 /* --- TEAM FORM SECTION --- */
 .form-section-box {
-    -fx-background-color: linear-gradient(to bottom right, #101c1f 0%, #091012 100%);
-    -fx-border-color: #1a3134;
+    -fx-background-color: linear-gradient(to bottom right, #140e10 0%, #0c090a 100%);
+    -fx-border-color: #2b171c;
     -fx-border-width: 1;
     -fx-border-radius: 16;
     -fx-background-radius: 16;
@@ -173,22 +173,22 @@
 }
 
 .form-w {
-    -fx-background-color: #072e25;
-    -fx-border-color: #10b981;
+    -fx-background-color: #14532d;
+    -fx-border-color: #166534;
     -fx-border-width: 1;
     -fx-border-radius: 50;
 }
 
 .form-l {
-    -fx-background-color: #2d0e0e;
-    -fx-border-color: #ef4444;
+    -fx-background-color: #2b0e12;
+    -fx-border-color: #991b1b;
     -fx-border-width: 1;
     -fx-border-radius: 50;
 }
 
 .form-d {
-    -fx-background-color: #1e2627;
-    -fx-border-color: #495e61;
+    -fx-background-color: #18181b;
+    -fx-border-color: #3f3f46;
     -fx-border-width: 1;
     -fx-border-radius: 50;
 }

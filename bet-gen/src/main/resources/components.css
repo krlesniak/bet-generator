@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SCORIFY THEME - COMPONENTS STYLESHEET
-   Scorify Match Cards, Mint Glow Action Buttons, Odds Chips & Summary Bar
+   BET GENERATOR - COMPONENTS STYLESHEET
+   Match Cards, Crimson Action Buttons, Odds Badges & Summary Ribbon
    ========================================================================== */
 
 /* --- BUTTONS --- */
@@ -13,58 +13,59 @@
     -fx-background-insets: 0;
 }
 
-/* Secondary Button (Frosted Dark Glass) */
+/* Secondary Button (Frosted Dark Carbon) */
 .btn-secondary {
-    -fx-background-color: linear-gradient(to bottom right, #101c1f 0%, #0a1315 100%);
-    -fx-text-fill: #d3e5e8;
-    -fx-border-color: #1a3134;
+    -fx-background-color: linear-gradient(to bottom right, #161113 0%, #0d0a0b 100%);
+    -fx-text-fill: #e4e4e7;
+    -fx-border-color: #2b171c;
     -fx-border-radius: 10;
     -fx-border-width: 1;
 }
 
 .btn-secondary:hover {
-    -fx-background-color: linear-gradient(to bottom right, #142528 0%, #0e1a1d 100%);
-    -fx-text-fill: #2dd4bf;
-    -fx-border-color: #2dd4bf;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.25), 10, 0, 0, 0);
+    -fx-background-color: linear-gradient(to bottom right, #201317 0%, #130d0f 100%);
+    -fx-text-fill: #fca5a5;
+    -fx-border-color: #991b1b;
+    -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.25), 10, 0, 0, 0);
 }
 
-/* Primary Hero Button (Scorify Mint Glow) */
+/* Primary Action Button (Refined Crimson/Ruby Red - Boer/Lumix AI Inspired) */
 .btn-primary {
-    -fx-background-color: linear-gradient(to bottom right, #00f5b8 0%, #10b981 100%);
-    -fx-text-fill: #041c16;
-    -fx-border-color: #38e5b6;
+    -fx-background-color: linear-gradient(to bottom right, #b91c1c 0%, #881337 100%);
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #dc2626;
     -fx-border-radius: 10;
     -fx-border-width: 1;
     -fx-font-weight: 900;
-    -fx-effect: dropshadow(gaussian, rgba(0, 245, 184, 0.4), 16, 0, 0, 3);
+    -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.35), 14, 0, 0, 2);
 }
 
 .btn-primary:hover {
-    -fx-background-color: linear-gradient(to bottom right, #38e5b6 0%, #00f5b8 100%);
-    -fx-effect: dropshadow(gaussian, rgba(0, 245, 184, 0.6), 20, 0, 0, 4);
+    -fx-background-color: linear-gradient(to bottom right, #dc2626 0%, #991b1b 100%);
+    -fx-border-color: #ef4444;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.5), 18, 0, 0, 3);
 }
 
-/* --- THE SCORIFY MATCH CARD --- */
+/* --- THE MATCH CARD --- */
 .coupon-card {
-    -fx-background-color: linear-gradient(to bottom right, #111c1e 0%, #091012 100%);
+    -fx-background-color: linear-gradient(to bottom right, #151012 0%, #0d0a0b 100%);
     -fx-background-radius: 18;
     -fx-border-radius: 18;
-    -fx-border-color: #1a2f32;
+    -fx-border-color: #27161a;
     -fx-border-width: 1;
     -fx-padding: 16 22;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 14, 0, 0, 3);
 }
 
 .coupon-card:hover {
-    -fx-border-color: #2dd4bf;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.25), 18, 0, 0, 3);
+    -fx-border-color: #991b1b;
+    -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.22), 16, 0, 0, 2);
     -fx-cursor: hand;
 }
 
 .card-team-monogram {
-    -fx-background-color: #0b1517;
-    -fx-border-color: #1e3a3d;
+    -fx-background-color: #1a0f12;
+    -fx-border-color: #371b20;
     -fx-border-radius: 20;
     -fx-background-radius: 20;
     -fx-min-width: 36;
@@ -75,72 +76,72 @@
 }
 
 .card-team-monogram-label {
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #f87171;
     -fx-font-size: 11px;
     -fx-font-weight: 900;
     -fx-letter-spacing: 0.5px;
 }
 
 .card-team-name {
-    -fx-text-fill: #f1f7f8;
+    -fx-text-fill: #f4f4f5;
     -fx-font-weight: 800;
     -fx-font-size: 15px;
 }
 
 .card-vs {
-    -fx-text-fill: #4d6c70;
+    -fx-text-fill: #7f1d1d;
     -fx-font-size: 13px;
     -fx-font-weight: 900;
     -fx-padding: 0 10;
 }
 
 .card-time-header {
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 11px;
     -fx-font-weight: 700;
     -fx-letter-spacing: 0.8px;
 }
 
 .card-meta-pill {
-    -fx-background-color: #0c181a;
-    -fx-border-color: #1a3134;
+    -fx-background-color: #171013;
+    -fx-border-color: #2b171c;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 3 8;
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 11px;
     -fx-font-weight: 700;
 }
 
 .card-pick-badge {
-    -fx-background-color: rgba(45, 212, 191, 0.1);
-    -fx-border-color: rgba(45, 212, 191, 0.4);
+    -fx-background-color: rgba(220, 38, 38, 0.12);
+    -fx-border-color: rgba(220, 38, 38, 0.35);
     -fx-border-width: 1;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 4 10;
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #fca5a5;
     -fx-font-size: 11px;
     -fx-font-weight: 900;
     -fx-letter-spacing: 0.5px;
 }
 
 .card-tag-badge {
-    -fx-background-color: rgba(16, 185, 129, 0.12);
-    -fx-border-color: rgba(16, 185, 129, 0.4);
+    -fx-background-color: rgba(185, 28, 28, 0.15);
+    -fx-border-color: rgba(185, 28, 28, 0.4);
     -fx-border-width: 1;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 3 8;
-    -fx-text-fill: #10b981;
+    -fx-text-fill: #f87171;
     -fx-font-size: 10px;
     -fx-font-weight: 800;
 }
 
 /* Sportsbook Odds Chip */
 .card-odd-box {
-    -fx-background-color: #07221d;
-    -fx-border-color: #14594e;
+    -fx-background-color: #1a0f12;
+    -fx-border-color: #3d1a20;
     -fx-border-width: 1.5;
     -fx-border-radius: 10;
     -fx-background-radius: 10;
@@ -150,41 +151,41 @@
 }
 
 .coupon-card:hover .card-odd-box {
-    -fx-border-color: #00f5b8;
-    -fx-effect: dropshadow(gaussian, rgba(0, 245, 184, 0.35), 10, 0, 0, 0);
+    -fx-border-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.3), 10, 0, 0, 0);
 }
 
 .odd-caption {
-    -fx-text-fill: #5e8482;
+    -fx-text-fill: #854d55;
     -fx-font-size: 9px;
     -fx-font-weight: 800;
     -fx-letter-spacing: 1px;
 }
 
 .card-odd-val {
-    -fx-text-fill: #00f5b8;
+    -fx-text-fill: #f87171;
     -fx-font-size: 17px;
     -fx-font-weight: 900;
 }
 
 /* --- ANALYSIS CARDS --- */
 .analysis-card {
-    -fx-background-color: linear-gradient(to bottom right, #111c1e 0%, #091012 100%);
+    -fx-background-color: linear-gradient(to bottom right, #151012 0%, #0d0a0b 100%);
     -fx-background-radius: 18;
     -fx-border-radius: 18;
-    -fx-border-color: #1a2f32;
+    -fx-border-color: #27161a;
     -fx-border-width: 1;
     -fx-padding: 14 20;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 12, 0, 0, 2);
 }
 
 .analysis-card:hover {
-    -fx-border-color: #2dd4bf;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.25), 16, 0, 0, 2);
+    -fx-border-color: #991b1b;
+    -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.22), 16, 0, 0, 2);
     -fx-cursor: hand;
 }
 
-/* --- RISK BADGES --- */
+/* --- RISK & PROBABILITY BADGES --- */
 .risk-badge {
     -fx-font-weight: 900;
     -fx-font-size: 11px;
@@ -195,29 +196,29 @@
 }
 
 .badge-high {
-    -fx-background-color: #072e25;
-    -fx-border-color: #10b981;
-    -fx-text-fill: #00f5b8;
-    -fx-effect: dropshadow(gaussian, rgba(0, 245, 184, 0.25), 8, 0, 0, 0);
+    -fx-background-color: #2b0e12;
+    -fx-border-color: #991b1b;
+    -fx-text-fill: #fca5a5;
+    -fx-effect: dropshadow(gaussian, rgba(185, 28, 28, 0.25), 8, 0, 0, 0);
 }
 
 .badge-medium {
-    -fx-background-color: #2b2308;
-    -fx-border-color: #f59e0b;
-    -fx-text-fill: #fbbf24;
+    -fx-background-color: #27180d;
+    -fx-border-color: #b45309;
+    -fx-text-fill: #fcd34d;
     -fx-effect: dropshadow(gaussian, rgba(245, 158, 11, 0.25), 8, 0, 0, 0);
 }
 
 .badge-low {
-    -fx-background-color: #2d0e0e;
-    -fx-border-color: #ef4444;
-    -fx-text-fill: #f87171;
-    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.25), 8, 0, 0, 0);
+    -fx-background-color: #18181b;
+    -fx-border-color: #52525b;
+    -fx-text-fill: #a1a1aa;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0, 0, 0);
 }
 
 /* --- SECTION HEADERS --- */
 .header-text {
-    -fx-text-fill: #f1f7f8;
+    -fx-text-fill: #f4f4f5;
     -fx-font-size: 14px;
     -fx-font-weight: 900;
     -fx-letter-spacing: 1.5px;
@@ -225,8 +226,8 @@
 
 .coupon-header-box {
     -fx-padding: 10 16;
-    -fx-background-color: rgba(14, 27, 30, 0.5);
-    -fx-border-color: #2dd4bf;
+    -fx-background-color: rgba(26, 15, 18, 0.6);
+    -fx-border-color: #b91c1c;
     -fx-border-width: 0 0 0 3;
     -fx-border-radius: 2;
     -fx-alignment: CENTER_LEFT;
@@ -234,8 +235,8 @@
 
 /* --- SUMMARY BAR --- */
 .summary-bar {
-    -fx-background-color: linear-gradient(to bottom right, #101c1f 0%, #091012 100%);
-    -fx-border-color: #1a3134;
+    -fx-background-color: linear-gradient(to bottom right, #140e10 0%, #0c090a 100%);
+    -fx-border-color: #2b171c;
     -fx-border-width: 1;
     -fx-border-radius: 16;
     -fx-background-radius: 16;
@@ -245,13 +246,13 @@
 }
 
 .summary-bar:hover {
-    -fx-border-color: #2dd4bf;
+    -fx-border-color: #991b1b;
 }
 
 .stake-field {
-    -fx-background-color: #070e10;
+    -fx-background-color: #0c090a;
     -fx-background-radius: 8;
-    -fx-border-color: #1a3134;
+    -fx-border-color: #2b171c;
     -fx-border-radius: 8;
     -fx-padding: 6 10;
     -fx-text-fill: #ffffff;
@@ -263,8 +264,8 @@
 
 /* --- NOTIFICATIONS --- */
 .download-info {
-    -fx-background-color: rgba(45, 212, 191, 0.08);
-    -fx-border-color: #1a4d46;
+    -fx-background-color: rgba(220, 38, 38, 0.08);
+    -fx-border-color: #4a1920;
     -fx-border-width: 1;
     -fx-border-radius: 12;
     -fx-background-radius: 12;
@@ -281,7 +282,7 @@
 }
 
 .download-message-text {
-    -fx-text-fill: #e8f3f4;
+    -fx-text-fill: #f4f4f5;
     -fx-font-size: 13px;
     -fx-font-weight: 700;
 }

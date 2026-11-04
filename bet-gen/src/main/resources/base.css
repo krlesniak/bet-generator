@@ -1,21 +1,21 @@
 /* ==========================================================================
-   SCORIFY THEME - BASE STYLESHEET
-   Deep Obsidian, Emerald Ambient Aura, Frosted Glass & Precision Typography
+   BET GENERATOR - DARK CRIMSON & CARBON OBSIDIAN THEME
+   Base Stylesheet: Pure Carbon, Dark Crimson Ambient Aura & Refined Typography
    ========================================================================== */
 
 /* --- ROOT APPLICATION CONFIGURATION --- */
 .root {
-    /* Emerald ambient aura fading into deep obsidian */
-    -fx-background-color: radial-gradient(center 50% -15%, radius 110%, #0d3831 0%, #071e1a 30%, #050b0d 70%, #030607 100%);
+    /* Subtle deep wine / dark crimson ambient aura at top, fading into pure carbon obsidian */
+    -fx-background-color: radial-gradient(center 50% -15%, radius 110%, #200a0e 0%, #120608 30%, #09090b 70%, #050507 100%);
     -fx-font-family: "Inter Medium", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -fx-text-fill: #e8f3f4;
+    -fx-text-fill: #f4f4f5;
 }
 
 /* --- TOP HEADER BAR --- */
 .top-bar {
-    -fx-background-color: rgba(7, 13, 15, 0.7);
+    -fx-background-color: rgba(11, 9, 10, 0.85);
     -fx-padding: 14 26;
-    -fx-border-color: rgba(30, 52, 56, 0.6);
+    -fx-border-color: rgba(45, 23, 27, 0.7);
     -fx-border-width: 0 0 1 0;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 16, 0, 0, 4);
 }
@@ -30,37 +30,37 @@
 .main-subtitle {
     -fx-font-size: 11px;
     -fx-font-weight: 600;
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-letter-spacing: 0.6px;
 }
 
 .brand-badge {
-    -fx-background-color: rgba(45, 212, 191, 0.12);
-    -fx-border-color: rgba(45, 212, 191, 0.4);
+    -fx-background-color: rgba(220, 38, 38, 0.12);
+    -fx-border-color: rgba(220, 38, 38, 0.35);
     -fx-border-width: 1;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 2 8;
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #f87171;
     -fx-font-size: 10px;
     -fx-font-weight: 800;
     -fx-letter-spacing: 0.8px;
 }
 
 .header-pill {
-    -fx-background-color: rgba(16, 28, 31, 0.8);
-    -fx-border-color: rgba(35, 62, 66, 0.6);
+    -fx-background-color: rgba(22, 16, 18, 0.8);
+    -fx-border-color: rgba(50, 26, 31, 0.7);
     -fx-border-width: 1;
     -fx-border-radius: 20;
     -fx-background-radius: 20;
     -fx-padding: 5 14;
-    -fx-text-fill: #8ba9ad;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 11px;
     -fx-font-weight: 700;
 }
 
 .live-dot {
-    -fx-text-fill: #00f5b8;
+    -fx-text-fill: #ef4444;
     -fx-font-size: 10px;
 }
 
@@ -105,12 +105,12 @@
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: rgba(45, 212, 191, 0.2);
+    -fx-background-color: rgba(185, 28, 28, 0.25);
     -fx-background-radius: 10px;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: rgba(0, 245, 184, 0.6);
+    -fx-background-color: rgba(220, 38, 38, 0.55);
 }
 
 .scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button {
@@ -121,7 +121,7 @@
 
 /* --- SEPARATORS --- */
 .separator .line {
-    -fx-border-color: rgba(30, 52, 56, 0.6);
+    -fx-border-color: rgba(45, 23, 27, 0.7);
     -fx-border-width: 1 0 0 0;
 }
 

@@ -71,7 +71,7 @@ public class MatchDetailView extends ScrollPane {
         HBox.setHgrow(homeSide, Priority.ALWAYS);
 
         Label vsPill = new Label("Vs");
-        vsPill.setStyle("-fx-text-fill: #4d6c70; -fx-font-size: 16px; -fx-font-weight: 900;");
+        vsPill.setStyle("-fx-text-fill: #991b1b; -fx-font-size: 16px; -fx-font-weight: 900;");
 
         Label aTeam = new Label(away.toUpperCase());
         aTeam.getStyleClass().add("detail-title-text");
@@ -83,7 +83,7 @@ public class MatchDetailView extends ScrollPane {
         matchupRow.getChildren().addAll(homeSide, vsPill, awaySide);
 
         Label subHeader = new Label("Predictive modeling, expected goals, and value analysis");
-        subHeader.setStyle("-fx-text-fill: #78999e; -fx-font-size: 11px; -fx-font-weight: 600;");
+        subHeader.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 11px; -fx-font-weight: 600;");
 
         headerBox.getChildren().addAll(dateLabel, matchupRow, subHeader);
 
@@ -162,7 +162,7 @@ public class MatchDetailView extends ScrollPane {
         kpi3Title.getStyleClass().add("kpi-title");
 
         Label kpi3Val = new Label(String.format("%.2f", expectedGoals));
-        kpi3Val.setStyle("-fx-text-fill: #2dd4bf; -fx-font-size: 32px; -fx-font-weight: 900;");
+        kpi3Val.setStyle("-fx-text-fill: #f4f4f5; -fx-font-size: 32px; -fx-font-weight: 900;");
 
         Label kpi3Sub = new Label(expectedGoals >= 2.5 ? "Over 2.5 Goals Favored" : "Under 2.5 Goals Favored");
         kpi3Sub.getStyleClass().add("kpi-subtext");
@@ -177,7 +177,7 @@ public class MatchDetailView extends ScrollPane {
         formContainer.setAlignment(Pos.CENTER);
 
         Label loadingLabel = new Label("Loading recent match form...");
-        loadingLabel.setStyle("-fx-text-fill: #78999e; -fx-font-weight: 700;");
+        loadingLabel.setStyle("-fx-text-fill: #a1a1aa; -fx-font-weight: 700;");
         formContainer.getChildren().add(loadingLabel);
 
         // --- STATS COMPARISON MATRIX ---
@@ -207,11 +207,11 @@ public class MatchDetailView extends ScrollPane {
             Platform.runLater(() -> {
                 formContainer.getChildren().clear();
                 Label formTitle = new Label("RECENT FORM (LAST 5 MATCHES)");
-                formTitle.setStyle("-fx-text-fill: #d3e5e8; -fx-font-weight: 900; -fx-font-size: 11px; -fx-letter-spacing: 1.5px; -fx-padding: 0 0 4 0;");
+                formTitle.setStyle("-fx-text-fill: #f4f4f5; -fx-font-weight: 900; -fx-font-size: 11px; -fx-letter-spacing: 1.5px; -fx-padding: 0 0 4 0;");
 
                 if (homeF.isEmpty() && awayF.isEmpty()) {
                     Label err = new Label("Form data not cached (API Rate Limit or Offline Mode)");
-                    err.setStyle("-fx-text-fill: #78999e; -fx-font-size: 12px;");
+                    err.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 12px;");
                     formContainer.getChildren().addAll(formTitle, err);
                 } else {
                     formContainer.getChildren().addAll(
@@ -279,7 +279,7 @@ public class MatchDetailView extends ScrollPane {
         container.setAlignment(Pos.CENTER);
 
         Label nameLabel = new Label(teamName.toUpperCase());
-        nameLabel.setStyle("-fx-text-fill: #f1f7f8; -fx-font-weight: 800; -fx-font-size: 13px;");
+        nameLabel.setStyle("-fx-text-fill: #f4f4f5; -fx-font-weight: 800; -fx-font-size: 13px;");
         nameLabel.setMinWidth(150);
         nameLabel.setAlignment(Pos.CENTER_RIGHT);
 
@@ -289,9 +289,9 @@ public class MatchDetailView extends ScrollPane {
             circle.getStyleClass().addAll("form-circle", "form-" + res.toLowerCase());
             Label l = new Label(res);
             String textColor = switch (res.toUpperCase()) {
-                case "W" -> "#00f5b8";
-                case "L" -> "#f87171";
-                default -> "#d3e5e8";
+                case "W" -> "#86efac";
+                case "L" -> "#fca5a5";
+                default -> "#d4d4d8";
             };
             l.setStyle("-fx-text-fill: " + textColor + "; -fx-font-weight: 900; -fx-font-size: 11px;");
             circle.getChildren().add(l);
@@ -313,10 +313,10 @@ public class MatchDetailView extends ScrollPane {
 
     private VBox createMiniOdd(String caption, String value) {
         Label c = new Label(caption);
-        c.setStyle("-fx-text-fill: #78999e; -fx-font-size: 10px; -fx-font-weight: 800;");
+        c.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 10px; -fx-font-weight: 800;");
 
         Label v = new Label(value);
-        v.setStyle("-fx-text-fill: #f1f7f8; -fx-font-size: 16px; -fx-font-weight: 900;");
+        v.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: 900;");
 
         VBox b = new VBox(2, c, v);
         b.setAlignment(Pos.CENTER);

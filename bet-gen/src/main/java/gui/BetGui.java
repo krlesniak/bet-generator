@@ -152,26 +152,26 @@ public class BetGui extends Application {
         ribbon.getStyleClass().add("summary-bar");
         ribbon.setAlignment(Pos.CENTER_LEFT);
 
-        selectionsCountLabel.setStyle("-fx-text-fill: #78999e; -fx-font-weight: 800; -fx-font-size: 12px;");
+        selectionsCountLabel.setStyle("-fx-text-fill: #a1a1aa; -fx-font-weight: 800; -fx-font-size: 12px;");
 
-        totalOddLabel.setStyle("-fx-text-fill: #00f5b8; -fx-font-weight: 900; -fx-font-size: 16px;");
+        totalOddLabel.setStyle("-fx-text-fill: #f87171; -fx-font-weight: 900; -fx-font-size: 16px;");
 
         Region spacer1 = new Region();
         HBox.setHgrow(spacer1, Priority.ALWAYS);
 
         Label stakeLabel = new Label("STAKE:");
-        stakeLabel.setStyle("-fx-text-fill: #78999e; -fx-font-weight: 800; -fx-font-size: 11px;");
+        stakeLabel.setStyle("-fx-text-fill: #a1a1aa; -fx-font-weight: 800; -fx-font-size: 11px;");
 
         stakeInput.getStyleClass().add("stake-field");
         stakeInput.textProperty().addListener((obs, oldVal, newVal) -> updatePayout());
 
         Label currLabel = new Label("PLN");
-        currLabel.setStyle("-fx-text-fill: #4e6f73; -fx-font-weight: 800; -fx-font-size: 11px;");
+        currLabel.setStyle("-fx-text-fill: #71717a; -fx-font-weight: 800; -fx-font-size: 11px;");
 
         HBox stakeBox = new HBox(6, stakeLabel, stakeInput, currLabel);
         stakeBox.setAlignment(Pos.CENTER);
 
-        payoutLabel.setStyle("-fx-text-fill: #2dd4bf; -fx-font-weight: 900; -fx-font-size: 15px;");
+        payoutLabel.setStyle("-fx-text-fill: #f4f4f5; -fx-font-weight: 900; -fx-font-size: 15px;");
 
         Button copySlipBtn = new Button("Copy Slip");
         copySlipBtn.getStyleClass().add("preset-chip");

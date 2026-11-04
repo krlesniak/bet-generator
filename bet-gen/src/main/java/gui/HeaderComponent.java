@@ -53,7 +53,7 @@ public class HeaderComponent extends HBox {
         dot.getStyleClass().add("live-dot");
 
         Label liveText = new Label("MARKET READY");
-        liveText.setStyle("-fx-text-fill: #e8f3f4; -fx-font-size: 11px; -fx-font-weight: 800;");
+        liveText.setStyle("-fx-text-fill: #f4f4f5; -fx-font-size: 11px; -fx-font-weight: 800;");
 
         HBox liveStatusBox = new HBox(6, dot, liveText);
         liveStatusBox.setAlignment(Pos.CENTER);

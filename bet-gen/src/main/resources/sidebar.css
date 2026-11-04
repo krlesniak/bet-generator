@@ -1,17 +1,17 @@
 /* ==========================================================================
-   SCORIFY THEME - SIDEBAR STYLESHEET
-   Clean Controls, Preserved User Layout, Frosted Glass & Mint Accents
+   BET GENERATOR - SIDEBAR STYLESHEET
+   Clean Controls, Preserved User Layout, Carbon Frosted Glass & Crimson Accents
    ========================================================================== */
 
 .sidebar {
-    -fx-background-color: rgba(7, 13, 15, 0.85);
-    -fx-border-color: rgba(30, 52, 56, 0.7);
+    -fx-background-color: rgba(13, 9, 11, 0.9);
+    -fx-border-color: rgba(45, 23, 27, 0.7);
     -fx-border-width: 0 1 0 0;
     -fx-padding: 24 20;
 }
 
 .sidebar .label {
-    -fx-text-fill: #8ba9ad;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 12px;
     -fx-font-weight: 700;
 }
@@ -19,7 +19,7 @@
 .sidebar-header {
     -fx-font-size: 11px;
     -fx-font-weight: 900;
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #f87171;
     -fx-letter-spacing: 1.5px;
     -fx-padding: 0 0 4 0;
 }
@@ -27,35 +27,35 @@
 .sidebar-section-title {
     -fx-font-size: 12px;
     -fx-font-weight: 800;
-    -fx-text-fill: #e8f3f4;
+    -fx-text-fill: #f4f4f5;
     -fx-letter-spacing: 0.5px;
 }
 
 /* --- INPUT FIELDS --- */
 .text-field {
-    -fx-background-color: #0b1416;
+    -fx-background-color: #120e10;
     -fx-background-radius: 10;
-    -fx-border-color: #1a2f32;
+    -fx-border-color: #2a171c;
     -fx-border-radius: 10;
     -fx-padding: 10 14;
     -fx-text-fill: #ffffff;
     -fx-font-size: 14px;
     -fx-font-weight: 800;
-    -fx-prompt-text-fill: #445d61;
+    -fx-prompt-text-fill: #52525b;
 }
 
 .text-field:hover, .text-field:focused {
-    -fx-border-color: #2dd4bf;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.25), 10, 0, 0, 0);
+    -fx-border-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.25), 10, 0, 0, 0);
 }
 
 /* --- QUICK PRESET CHIPS --- */
 .preset-chip {
-    -fx-background-color: #0e1b1e;
-    -fx-border-color: #1a2f32;
+    -fx-background-color: #171013;
+    -fx-border-color: #2b171c;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
     -fx-font-size: 11px;
     -fx-font-weight: 800;
     -fx-padding: 5 9;
@@ -64,36 +64,36 @@
 }
 
 .preset-chip:hover {
-    -fx-background-color: #14282b;
-    -fx-border-color: #2dd4bf;
-    -fx-text-fill: #2dd4bf;
+    -fx-background-color: #221217;
+    -fx-border-color: #dc2626;
+    -fx-text-fill: #fca5a5;
 }
 
 /* --- COMBO BOX --- */
 .combo-box {
-    -fx-background-color: #0b1416;
+    -fx-background-color: #120e10;
     -fx-background-radius: 10;
-    -fx-border-color: #1a2f32;
+    -fx-border-color: #2a171c;
     -fx-border-radius: 10;
     -fx-padding: 4 10;
     -fx-cursor: hand;
 }
 
 .combo-box .list-cell {
-    -fx-text-fill: #e8f3f4;
+    -fx-text-fill: #f4f4f5;
     -fx-font-size: 12px;
     -fx-font-weight: 700;
     -fx-background-color: transparent;
 }
 
 .combo-box:hover, .combo-box:focused {
-    -fx-border-color: #2dd4bf;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.25), 10, 0, 0, 0);
+    -fx-border-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.25), 10, 0, 0, 0);
 }
 
 .combo-box-popup .list-view {
-    -fx-background-color: #0b1416;
-    -fx-border-color: #1a2f32;
+    -fx-background-color: #120e10;
+    -fx-border-color: #2a171c;
     -fx-border-radius: 10;
     -fx-background-radius: 10;
     -fx-padding: 4;
@@ -101,22 +101,22 @@
 }
 
 .combo-box-popup .list-cell {
-    -fx-background-color: #0b1416;
-    -fx-text-fill: #d3e5e8;
+    -fx-background-color: #120e10;
+    -fx-text-fill: #e4e4e7;
     -fx-font-weight: 600;
     -fx-padding: 8 12;
     -fx-background-radius: 6;
 }
 
 .combo-box-popup .list-cell:hover {
-    -fx-background-color: #14282b;
-    -fx-text-fill: #2dd4bf;
+    -fx-background-color: #221217;
+    -fx-text-fill: #fca5a5;
 }
 
-/* --- AI ADVISOR CARD --- */
+/* --- AI ADVISOR CARD (LUMIX AI INSPIRED) --- */
 .ai-sidebar-card {
-    -fx-background-color: linear-gradient(to bottom right, #0d1a1c 0%, #071012 100%);
-    -fx-border-color: rgba(45, 212, 191, 0.25);
+    -fx-background-color: linear-gradient(to bottom right, #1d0f12 0%, #100b0d 100%);
+    -fx-border-color: rgba(220, 38, 38, 0.28);
     -fx-border-width: 1;
     -fx-border-radius: 14;
     -fx-background-radius: 14;
@@ -125,29 +125,29 @@
 }
 
 .ai-sidebar-card:hover {
-    -fx-border-color: #2dd4bf;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.2), 14, 0, 0, 2);
+    -fx-border-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.25), 14, 0, 0, 2);
 }
 
 .ai-card-title {
     -fx-font-size: 12px;
     -fx-font-weight: 900;
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #f87171;
     -fx-letter-spacing: 0.8px;
 }
 
 .ai-card-subtitle {
     -fx-font-size: 11px;
     -fx-font-weight: 500;
-    -fx-text-fill: #78999e;
+    -fx-text-fill: #a1a1aa;
 }
 
 .ai-card-btn {
-    -fx-background-color: #14282b;
-    -fx-border-color: rgba(45, 212, 191, 0.4);
+    -fx-background-color: #221114;
+    -fx-border-color: rgba(220, 38, 38, 0.45);
     -fx-border-radius: 8;
     -fx-background-radius: 8;
-    -fx-text-fill: #2dd4bf;
+    -fx-text-fill: #fca5a5;
     -fx-font-size: 11px;
     -fx-font-weight: 800;
     -fx-padding: 8 14;
@@ -156,7 +156,8 @@
 }
 
 .ai-card-btn:hover {
-    -fx-background-color: #2dd4bf;
-    -fx-text-fill: #041c16;
-    -fx-effect: dropshadow(gaussian, rgba(45, 212, 191, 0.4), 10, 0, 0, 0);
+    -fx-background-color: #b91c1c;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.35), 10, 0, 0, 0);
 }

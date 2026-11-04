@@ -35,31 +35,31 @@ public class ChatView extends VBox {
         backBtn.setOnAction(e -> BetGui.animateTransition(stack, originalView));
 
         Label aiAdvisorTitle = new Label("GEMINI AI BETTING ADVISOR");
-        aiAdvisorTitle.setStyle("-fx-text-fill: #2dd4bf; -fx-font-weight: 900; -fx-font-size: 13px; -fx-letter-spacing: 1.2px;");
+        aiAdvisorTitle.setStyle("-fx-text-fill: #f87171; -fx-font-weight: 900; -fx-font-size: 13px; -fx-letter-spacing: 1.2px;");
 
         Region topSpacer = new Region();
         HBox.setHgrow(topSpacer, Priority.ALWAYS);
 
         Label contextPill = new Label(lastGeneratedCoupon.isEmpty() ? "No Coupon Active" : "Active Coupon (" + lastGeneratedCoupon.size() + " Picks)");
         contextPill.setStyle(lastGeneratedCoupon.isEmpty()
-                ? "-fx-background-color: #261a09; -fx-border-color: #f59e0b; -fx-text-fill: #fbbf24; -fx-padding: 4 10; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 10px; -fx-font-weight: 800;"
-                : "-fx-background-color: #072620; -fx-border-color: #10b981; -fx-text-fill: #00f5b8; -fx-padding: 4 10; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 10px; -fx-font-weight: 800;");
+                ? "-fx-background-color: #1a1214; -fx-border-color: #361a20; -fx-text-fill: #a1a1aa; -fx-padding: 4 10; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 10px; -fx-font-weight: 800;"
+                : "-fx-background-color: #2b0e12; -fx-border-color: #991b1b; -fx-text-fill: #fca5a5; -fx-padding: 4 10; -fx-background-radius: 6; -fx-border-radius: 6; -fx-font-size: 10px; -fx-font-weight: 800;");
 
         HBox navRow = new HBox(12, backBtn, topSpacer, aiAdvisorTitle, contextPill);
         navRow.setAlignment(Pos.CENTER_LEFT);
 
-        // Scorify style WebView
+        // Dark Crimson & Carbon WebView style
         String styleCss = "<style>" +
                 "body { " +
-                "  background: #080e10; " +
-                "  color: #d3e5e8; " +
+                "  background: #090708; " +
+                "  color: #e4e4e7; " +
                 "  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; " +
                 "  padding: 16px 20px; " +
                 "  line-height: 1.6; " +
                 "  margin: 0; " +
                 "}" +
                 "::-webkit-scrollbar { width: 6px; } " +
-                "::-webkit-scrollbar-thumb { background: #1a3134; border-radius: 8px; } " +
+                "::-webkit-scrollbar-thumb { background: #2b171c; border-radius: 8px; } " +
                 ".message-container { " +
                 "  display: flex; " +
                 "  flex-direction: column; " +
@@ -69,21 +69,21 @@ public class ChatView extends VBox {
                 "}" +
                 ".user-box { " +
                 "  align-self: flex-end; " +
-                "  background: linear-gradient(145deg, #101c1f 0%, #0a1315 100%); " +
+                "  background: linear-gradient(to bottom right, #1a1215 0%, #110c0e 100%); " +
                 "  padding: 12px 18px; " +
                 "  border-radius: 14px; " +
                 "  border-bottom-right-radius: 2px; " +
-                "  border: 1px solid #1e383b; " +
-                "  color: #f1f7f8; " +
+                "  border: 1px solid #2f1920; " +
+                "  color: #f4f4f5; " +
                 "  font-size: 13.5px; " +
                 "  max-width: 75%; " +
                 "  box-shadow: 0 4px 12px rgba(0,0,0,0.4); " +
                 "}" +
                 ".ai-box { " +
                 "  align-self: flex-start; " +
-                "  background: linear-gradient(145deg, #0e1719 0%, #091012 100%); " +
-                "  border: 1px solid #1a2f32; " +
-                "  border-left: 3px solid #2dd4bf; " +
+                "  background: linear-gradient(to bottom right, #140e10 0%, #0c090a 100%); " +
+                "  border: 1px solid #27161a; " +
+                "  border-left: 3px solid #dc2626; " +
                 "  border-radius: 14px; " +
                 "  padding: 16px 20px; " +
                 "  max-width: 90%; " +
@@ -91,7 +91,7 @@ public class ChatView extends VBox {
                 "  box-shadow: 0 4px 16px rgba(0,0,0,0.4); " +
                 "}" +
                 ".ai-label { " +
-                "  color: #2dd4bf; " +
+                "  color: #f87171; " +
                 "  font-weight: 800; " +
                 "  font-size: 11px; " +
                 "  text-transform: uppercase; " +
@@ -99,9 +99,9 @@ public class ChatView extends VBox {
                 "  margin-bottom: 8px; " +
                 "  display: block; " +
                 "}" +
-                "h3 { color: #ffffff; margin: 12px 0 8px 0; font-size: 15px; border-bottom: 1px solid #1a3134; padding-bottom: 4px; }" +
-                "b { color: #00f5b8; font-weight: 700; }" +
-                "li { margin-bottom: 6px; list-style-type: none; border-left: 2px solid #2dd4bf; padding-left: 8px; }" +
+                "h3 { color: #ffffff; margin: 12px 0 8px 0; font-size: 15px; border-bottom: 1px solid #27161a; padding-bottom: 4px; }" +
+                "b { color: #fca5a5; font-weight: 700; }" +
+                "li { margin-bottom: 6px; list-style-type: none; border-left: 2px solid #dc2626; padding-left: 8px; }" +
                 "</style>";
 
         String baseHtml = "<html><head>" + styleCss + "</head><body>" +
@@ -119,7 +119,7 @@ public class ChatView extends VBox {
         suggestionRow.setAlignment(Pos.CENTER_LEFT);
 
         Label promptHint = new Label("Quick Prompts:");
-        promptHint.setStyle("-fx-text-fill: #78999e; -fx-font-size: 11px; -fx-font-weight: 700;");
+        promptHint.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 11px; -fx-font-weight: 700;");
 
         TextField userInput = new TextField();
         userInput.setPromptText("Ask AI sports advisor a question...");
