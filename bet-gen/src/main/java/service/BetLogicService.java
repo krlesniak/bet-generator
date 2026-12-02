@@ -16,15 +16,19 @@ public class BetLogicService {
     }
 
     public List<BetOption> generateSmartCoupon(List<Match> matches, double targetOdd, RiskLevel riskLevel) {
+        return generateSmartCoupon(matches, targetOdd, riskLevel, 7);
+    }
+
+    public List<BetOption> generateSmartCoupon(List<Match> matches, double targetOdd, RiskLevel riskLevel, int daysAhead) {
         List<SmartOption> candidates = new ArrayList<>();
         LocalDate today = LocalDate.now();
-        LocalDate threeDays = today.plusDays(7);
+        LocalDate endDate = today.plusDays(Math.max(1, daysAhead));
 
-        System.out.println(">>> Starting analysis " + matches.size() + " matches (3 days)...");
+        System.out.println(">>> Starting analysis " + matches.size() + " matches (" + daysAhead + " days)...");
 
         for (Match match : matches) {
             LocalDate matchDate = match.getTime().toLocalDate();
-            if (matchDate.isBefore(today) || matchDate.isAfter(threeDays)) {
+            if (matchDate.isBefore(today) || matchDate.isAfter(endDate)) {
                 continue;
             }
 
@@ -175,8 +179,12 @@ public class BetLogicService {
         };
     }
 
-    //  method for JavaFX that returns String instead of printing to console
+    // method for JavaFX that returns String instead of printing to console
     public String getAllMatchesAnalysis(List<Match> matches) {
+        return getAllMatchesAnalysis(matches, 7);
+    }
+
+    public String getAllMatchesAnalysis(List<Match> matches, int daysAhead) {
         StringBuilder sb = new StringBuilder();
         sb.append("-=-=-=-=-=-=-=-=-=-=- FULL MATCH ANALYSIS & BTTS PROBABILITY -=-=-=-=-=-=-=-=-=-=-\n\n");
 
@@ -187,12 +195,12 @@ public class BetLogicService {
         ));
 
         LocalDate today = LocalDate.now();
-        LocalDate threeDays = today.plusDays(7);
+        LocalDate endDate = today.plusDays(Math.max(1, daysAhead));
 
         for (Match m : matches) {
             LocalDate matchDate = m.getTime().toLocalDate();
 
-            if (matchDate.isBefore(today) || matchDate.isAfter(threeDays)) {
+            if (matchDate.isBefore(today) || matchDate.isAfter(endDate)) {
                 continue;
             }
             double bttsProb = statsService.predictBTTSProb(m.getHomeTeam(), m.getAwayTeam());

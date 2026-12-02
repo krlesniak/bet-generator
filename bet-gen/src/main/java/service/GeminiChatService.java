@@ -9,7 +9,7 @@ import java.net.http.HttpResponse;
 
 public class GeminiChatService {
     private final String apiKey = ConfigLoader.getProperty("gemini.api.key");
-    // 2-5-flash model
+    // 2.5-flash model
     private final String apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey;
     private final HttpClient httpClient = HttpClient.newHttpClient();
 
@@ -21,9 +21,12 @@ public class GeminiChatService {
             JSONArray parts = new JSONArray();
             JSONObject part = new JSONObject();
 
-            String fullPrompt = "Jesteś ekspertem bukmacherskim. Niech twoja odpowiedz nie bedzie zbyt dluga," +
-                    "ma byc czytelna, łatwa do przeanalizowania i konkretnie napisana. Oto dane o aktualnym kuponie: \n" + context
-                    + "\n\nUżytkownik pyta: " + userPrompt;
+            String fullPrompt = "You are ValueLine AI, a quantitative football data and market-value analyst. " +
+                    "Respond strictly in clear, concise English using structured markdown headings (###) and bullet points (-). " +
+                    "Focus on probability, expected goals (xG), BTTS likelihood, market edge, and risk concentration. " +
+                    "Avoid guarantees and keep your analysis actionable and scannable.\n\n" +
+                    "Current slip context:\n" + context +
+                    "\n\nUser question: " + userPrompt;
 
             part.put("text", fullPrompt);
             parts.put(part);
@@ -39,11 +42,8 @@ public class GeminiChatService {
 
             HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-            System.out.println(">>> RAW API RESPONSE: " + response.body());
-
             JSONObject jsonResponse = new JSONObject(response.body());
 
-            // checking candidates
             if (jsonResponse.has("candidates")) {
                 return jsonResponse.getJSONArray("candidates")
                         .getJSONObject(0)
@@ -52,14 +52,13 @@ public class GeminiChatService {
                         .getJSONObject(0)
                         .getString("text");
             } else if (jsonResponse.has("error")) {
-                // error
-                return "Błąd API Google: " + jsonResponse.getJSONObject("error").getString("message");
+                return "Google AI API error: " + jsonResponse.getJSONObject("error").getString("message");
             } else {
-                return "Nieoczekiwana odpowiedź serwera. Sprawdź konsolę IntelliJ.";
+                return "Unexpected server response. Please verify your Gemini API key in application.properties.";
             }
 
         } catch (Exception e) {
-            return "Błąd techniczny: " + e.getMessage();
+            return "Connection error: " + e.getMessage();
         }
     }
 }

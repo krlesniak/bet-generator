@@ -1,8 +1,5 @@
 package gui;
 
-import javafx.animation.FadeTransition;
-import javafx.animation.ParallelTransition;
-import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -10,7 +7,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
-import javafx.util.Duration;
 import service.HistoricalDataService;
 import service.StatsService;
 import java.util.List;
@@ -40,52 +36,52 @@ public class MatchDetailView extends ScrollPane {
         home = teams[0].trim();
         away = (teams.length > 1) ? teams[1].trim() : "";
 
-        // Main layout container
-        VBox detailLayout = new VBox(20);
+        VBox detailLayout = new VBox(18);
         detailLayout.getStyleClass().add("detail-container");
-        detailLayout.setPadding(new Insets(20));
+        detailLayout.setPadding(new Insets(18));
 
         // Top Navigation Bar
-        Button backBtn = new Button("← Back to Dashboard");
+        Button backBtn = new Button("Back to Dashboard");
+        backBtn.setGraphic(Icons.arrowLeft(14, "#9BA1AE"));
+        backBtn.setGraphicTextGap(8);
         backBtn.getStyleClass().add("back-button");
-        backBtn.setOnAction(e -> {
-            BetGui.animateTransition(stack, originalView);
-        });
+        backBtn.setOnAction(e -> BetGui.animateTransition(stack, originalView));
 
-        // --- MATCH HERO BANNER (SCORIFY STYLE) ---
+        // --- MATCH HERO BANNER ---
         VBox headerBox = new VBox(8);
         headerBox.getStyleClass().add("detail-header-box");
         headerBox.setAlignment(Pos.CENTER);
 
-        Label dateLabel = new Label(datePart);
-        dateLabel.getStyleClass().add("detail-date-label");
+        HBox dateRow = new HBox(6, Icons.calendar(12, "#E59150"), new Label(datePart));
+        dateRow.setAlignment(Pos.CENTER);
+        ((Label) dateRow.getChildren().get(1)).getStyleClass().add("detail-date-label");
 
         HBox matchupRow = new HBox(16);
         matchupRow.setAlignment(Pos.CENTER);
 
-        StackPane homeBadge = createTeamBadge(MatchCell.getTeamMonogram(home));
+        StackPane homeBadge = MatchCell.createTeamBadge(MatchCell.getTeamMonogram(home), true);
         Label hTeam = new Label(home.toUpperCase());
         hTeam.getStyleClass().add("detail-title-text");
         HBox homeSide = new HBox(10, homeBadge, hTeam);
         homeSide.setAlignment(Pos.CENTER_RIGHT);
         HBox.setHgrow(homeSide, Priority.ALWAYS);
 
-        Label vsPill = new Label("Vs");
-        vsPill.setStyle("-fx-text-fill: #991b1b; -fx-font-size: 16px; -fx-font-weight: 900;");
+        Label vsPill = new Label("VS");
+        vsPill.getStyleClass().add("card-vs");
 
         Label aTeam = new Label(away.toUpperCase());
         aTeam.getStyleClass().add("detail-title-text");
-        StackPane awayBadge = createTeamBadge(MatchCell.getTeamMonogram(away));
+        StackPane awayBadge = MatchCell.createTeamBadge(MatchCell.getTeamMonogram(away), false);
         HBox awaySide = new HBox(10, aTeam, awayBadge);
         awaySide.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(awaySide, Priority.ALWAYS);
 
         matchupRow.getChildren().addAll(homeSide, vsPill, awaySide);
 
-        Label subHeader = new Label("Predictive modeling, expected goals, and value analysis");
-        subHeader.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 11px; -fx-font-weight: 600;");
+        Label subHeader = new Label("Poisson goal projection, implied market value, and historical head-to-head metrics");
+        subHeader.setStyle("-fx-text-fill: #8A909E; -fx-font-size: 11px; -fx-font-weight: 600;");
 
-        headerBox.getChildren().addAll(dateLabel, matchupRow, subHeader);
+        headerBox.getChildren().addAll(dateRow, matchupRow, subHeader);
 
         // --- 3 KPI CARDS ---
         StatsService stats = new StatsService();
@@ -105,16 +101,16 @@ public class MatchDetailView extends ScrollPane {
         }
         double edge = (bookieOdd / fairOdd - 1) * 100;
 
-        HBox kpiContainer = new HBox(16);
+        HBox kpiContainer = new HBox(14);
         kpiContainer.setAlignment(Pos.CENTER);
 
-        // KPI 1: AI BTTS Model
+        // KPI 1: AI BTTS Model (Muted Amber)
         VBox kpi1 = new VBox(6);
         kpi1.getStyleClass().add("detail-kpi-card");
         HBox.setHgrow(kpi1, Priority.ALWAYS);
         kpi1.setAlignment(Pos.CENTER);
 
-        Label kpi1Title = new Label("AI BTTS PROBABILITY");
+        Label kpi1Title = new Label("MODEL BTTS PROBABILITY");
         kpi1Title.getStyleClass().add("kpi-title");
 
         Label kpi1Val = new Label(String.format("%.1f%%", probDecimal * 100));
@@ -125,7 +121,7 @@ public class MatchDetailView extends ScrollPane {
 
         kpi1.getChildren().addAll(kpi1Title, kpi1Val, kpi1Sub);
 
-        // KPI 2: Market Value & Edge
+        // KPI 2: Market Value & Edge (Semantic Emerald / Coral)
         VBox kpi2 = new VBox(6);
         kpi2.getStyleClass().add("detail-kpi-card");
         HBox.setHgrow(kpi2, Priority.ALWAYS);
@@ -134,25 +130,25 @@ public class MatchDetailView extends ScrollPane {
         Label kpi2Title = new Label("MARKET VALUE & EDGE");
         kpi2Title.getStyleClass().add("kpi-title");
 
-        HBox oddsComp = new HBox(16);
+        HBox oddsComp = new HBox(18);
         oddsComp.setAlignment(Pos.CENTER);
         oddsComp.getChildren().addAll(
                 createMiniOdd("FAIR ODD", String.format("%.2f", fairOdd)),
-                createMiniOdd("BOOKIE", String.format("%.2f", bookieOdd))
+                createMiniOdd("MARKET", String.format("%.2f", bookieOdd))
         );
 
         Label edgeBadge = new Label();
         if (bookieOdd > fairOdd) {
-            edgeBadge.setText("VALUE: +" + String.format("%.1f%%", edge));
+            edgeBadge.setText("POSITIVE EDGE: +" + String.format("%.1f%%", edge));
             edgeBadge.getStyleClass().add("edge-badge-profit");
         } else {
-            edgeBadge.setText("NO EDGE: " + String.format("%.1f%%", edge));
+            edgeBadge.setText("NEGATIVE EDGE: " + String.format("%.1f%%", edge));
             edgeBadge.getStyleClass().add("edge-badge-loss");
         }
 
         kpi2.getChildren().addAll(kpi2Title, oddsComp, edgeBadge);
 
-        // KPI 3: Expected Goals (xG)
+        // KPI 3: Expected Goals (Steel Blue)
         VBox kpi3 = new VBox(6);
         kpi3.getStyleClass().add("detail-kpi-card");
         HBox.setHgrow(kpi3, Priority.ALWAYS);
@@ -162,7 +158,7 @@ public class MatchDetailView extends ScrollPane {
         kpi3Title.getStyleClass().add("kpi-title");
 
         Label kpi3Val = new Label(String.format("%.2f", expectedGoals));
-        kpi3Val.setStyle("-fx-text-fill: #f4f4f5; -fx-font-size: 32px; -fx-font-weight: 900;");
+        kpi3Val.getStyleClass().add("kpi-value-xg");
 
         Label kpi3Sub = new Label(expectedGoals >= 2.5 ? "Over 2.5 Goals Favored" : "Under 2.5 Goals Favored");
         kpi3Sub.getStyleClass().add("kpi-subtext");
@@ -177,10 +173,10 @@ public class MatchDetailView extends ScrollPane {
         formContainer.setAlignment(Pos.CENTER);
 
         Label loadingLabel = new Label("Loading recent match form...");
-        loadingLabel.setStyle("-fx-text-fill: #a1a1aa; -fx-font-weight: 700;");
+        loadingLabel.setStyle("-fx-text-fill: #8A909E; -fx-font-weight: 600; -fx-font-size: 12px;");
         formContainer.getChildren().add(loadingLabel);
 
-        // --- STATS COMPARISON MATRIX ---
+        // --- STATS COMPARISON MATRIX (Home Amber vs Away Steel Blue) ---
         GridPane grid = new GridPane();
         grid.getStyleClass().add("stats-grid");
         grid.setAlignment(Pos.CENTER);
@@ -207,11 +203,11 @@ public class MatchDetailView extends ScrollPane {
             Platform.runLater(() -> {
                 formContainer.getChildren().clear();
                 Label formTitle = new Label("RECENT FORM (LAST 5 MATCHES)");
-                formTitle.setStyle("-fx-text-fill: #f4f4f5; -fx-font-weight: 900; -fx-font-size: 11px; -fx-letter-spacing: 1.5px; -fx-padding: 0 0 4 0;");
+                formTitle.setStyle("-fx-text-fill: #DCDEE4; -fx-font-weight: 800; -fx-font-size: 10.5px; -fx-letter-spacing: 1.4px; -fx-padding: 0 0 4 0;");
 
                 if (homeF.isEmpty() && awayF.isEmpty()) {
-                    Label err = new Label("Form data not cached (API Rate Limit or Offline Mode)");
-                    err.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 12px;");
+                    Label err = new Label("Form data not currently cached (API rate limit or offline mode)");
+                    err.setStyle("-fx-text-fill: #8A909E; -fx-font-size: 12px;");
                     formContainer.getChildren().addAll(formTitle, err);
                 } else {
                     formContainer.getChildren().addAll(
@@ -238,20 +234,20 @@ public class MatchDetailView extends ScrollPane {
         g.add(awaySide, 2, row);
     }
 
-    private VBox createStatWithBar(String value, boolean leftAlign) {
+    private VBox createStatWithBar(String value, boolean isHome) {
         VBox box = new VBox(5);
-        box.setAlignment(leftAlign ? Pos.CENTER_LEFT : Pos.CENTER_RIGHT);
+        box.setAlignment(isHome ? Pos.CENTER_LEFT : Pos.CENTER_RIGHT);
 
         Label valLab = new Label(value);
         valLab.getStyleClass().add("stats-row-value");
 
         StackPane barBg = new StackPane();
         barBg.getStyleClass().add("stat-bar-bg");
-        barBg.setMinWidth(130);
-        barBg.setMaxWidth(130);
+        barBg.setMinWidth(140);
+        barBg.setMaxWidth(140);
 
         Region fill = new Region();
-        fill.getStyleClass().add("stat-bar-fill");
+        fill.getStyleClass().add(isHome ? "stat-bar-fill-home" : "stat-bar-fill-away");
 
         double val = 0;
         try {
@@ -260,15 +256,15 @@ public class MatchDetailView extends ScrollPane {
             val = 0;
         }
 
-        double calculatedWidth = (val <= 10) ? val * 22 : (val / 100.0) * 130;
-        double finalWidth = Math.min(Math.max(calculatedWidth, 6), 130);
+        double calculatedWidth = (val <= 10) ? val * 25 : (val / 100.0) * 140;
+        double finalWidth = Math.min(Math.max(calculatedWidth, 6), 140);
 
         fill.setMinWidth(finalWidth);
         fill.setMaxWidth(finalWidth);
         fill.setPrefWidth(finalWidth);
 
         barBg.getChildren().add(fill);
-        StackPane.setAlignment(fill, leftAlign ? Pos.CENTER_LEFT : Pos.CENTER_RIGHT);
+        StackPane.setAlignment(fill, isHome ? Pos.CENTER_LEFT : Pos.CENTER_RIGHT);
 
         box.getChildren().addAll(valLab, barBg);
         return box;
@@ -279,8 +275,8 @@ public class MatchDetailView extends ScrollPane {
         container.setAlignment(Pos.CENTER);
 
         Label nameLabel = new Label(teamName.toUpperCase());
-        nameLabel.setStyle("-fx-text-fill: #f4f4f5; -fx-font-weight: 800; -fx-font-size: 13px;");
-        nameLabel.setMinWidth(150);
+        nameLabel.setStyle("-fx-text-fill: #EDEDEF; -fx-font-weight: 700; -fx-font-size: 12.5px;");
+        nameLabel.setMinWidth(155);
         nameLabel.setAlignment(Pos.CENTER_RIGHT);
 
         HBox circles = new HBox(8);
@@ -289,11 +285,11 @@ public class MatchDetailView extends ScrollPane {
             circle.getStyleClass().addAll("form-circle", "form-" + res.toLowerCase());
             Label l = new Label(res);
             String textColor = switch (res.toUpperCase()) {
-                case "W" -> "#86efac";
-                case "L" -> "#fca5a5";
-                default -> "#d4d4d8";
+                case "W" -> "#6EE7B7";
+                case "L" -> "#FCA5A5";
+                default -> "#9BA1AE";
             };
-            l.setStyle("-fx-text-fill: " + textColor + "; -fx-font-weight: 900; -fx-font-size: 11px;");
+            l.setStyle("-fx-text-fill: " + textColor + "; -fx-font-weight: 800; -fx-font-size: 11px;");
             circle.getChildren().add(l);
             circles.getChildren().add(circle);
         }
@@ -302,21 +298,12 @@ public class MatchDetailView extends ScrollPane {
         return container;
     }
 
-    private static StackPane createTeamBadge(String monogram) {
-        StackPane circle = new StackPane();
-        circle.getStyleClass().add("card-team-monogram");
-        Label l = new Label(monogram);
-        l.getStyleClass().add("card-team-monogram-label");
-        circle.getChildren().add(l);
-        return circle;
-    }
-
     private VBox createMiniOdd(String caption, String value) {
         Label c = new Label(caption);
-        c.setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 10px; -fx-font-weight: 800;");
+        c.setStyle("-fx-text-fill: #8A909E; -fx-font-size: 10px; -fx-font-weight: 800;");
 
         Label v = new Label(value);
-        v.setStyle("-fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: 900;");
+        v.setStyle("-fx-text-fill: #F3F4F6; -fx-font-size: 16px; -fx-font-weight: 900;");
 
         VBox b = new VBox(2, c, v);
         b.setAlignment(Pos.CENTER);

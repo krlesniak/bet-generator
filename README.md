@@ -1,134 +1,96 @@
-# Betting Intelligence Dashboard
+# ValueLine — Football Analytics & Market Value Engine
 
-![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=java&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-21-blue?style=for-the-badge&logo=javafx&logoColor=white)
-![AI](https://img.shields.io/badge/Powered%20By-Gemini%20AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-21-2563EB?style=for-the-badge&logo=java&logoColor=white)
+![Gemini AI](https://img.shields.io/badge/Powered%20By-Gemini%20AI-D97736?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Agent Skill](https://img.shields.io/badge/AI%20Agent%20Skill-SKILL.md-10B981?style=for-the-badge)
 
-**Betting Intelligence Dashboard** is a high-performance desktop application designed for sophisticated sports data analysis and predictive modeling. The system integrates real-time market data from major European leagues and the **UEFA Champions League** with statistical algorithms and AI-driven insights.
+**ValueLine** is a quantitative football analytics and market-value desktop application (also packaged as a portable **AI Agent Skill** for Claude Code, Cursor, Codex, and Agensi.io). It combines live European bookmaker odds across **8 competitions** with Poisson goal modeling, historical club metrics, implied fair-odds edge (`+EV%`) analysis, and an integrated **Gemini AI Quantitative Analyst**.
 
 ---
 
 ## Dashboard Preview
 
-### Main Dashboard & Smart Coupon Generation
-![Main Dashboard](bet-gen/src/main/resources/images/main_dashboard.png)
-*Modern Dark Mode UI with real-time odds analysis and automated coupon assembly.*
+### Smart Accumulator Slip Builder
+![Smart Slip Dashboard](bet-gen/src/main/resources/images/main_dashboard.png)
+*Refined charcoal & muted-amber dark interface featuring target multiplier presets, risk profiles, fixture window toggles (`24H` / `3D` / `7D`), live payout calculator, and one-click slip export.*
 
-### Deep Match Analysis & Form Tracking
-![Detail View](bet-gen/src/main/resources/images/match_details.png)
-*Deep-dive into team performance, historical win rates, and expected goal (xG) metrics.*
+### BTTS Probability & Expected Goals Scanner
+![BTTS Market Scanner](bet-gen/src/main/resources/images/btts_analysis.png)
+*Automated market scanner ranking upcoming European fixtures by blended Poisson + historical BTTS probability and projected match goals.*
 
-### Gemini AI Expert (Interactive Chat)
-![Chat Bot](bet-gen/src/main/resources/images/chat_bot.png)
-*Advanced AI consultation with a streaming UI, providing real-time analysis of your betting slips.*
+### Deep Match Analytics & Value Edge
+![Match Detail View](bet-gen/src/main/resources/images/match_details.png)
+*Head-to-head statistical breakdown with fair-odd vs. market-odd edge calculation, expected total goals, recent 5-match form, and dual-tone comparison bars.*
 
-### BTTS Market Probability Ranking
-![BTTS Analysis](bet-gen/src/main/resources/images/btts_analysis.png)
-*Detailed probability modeling for "Both Teams To Score" markets across all supported leagues.*
+### ValueLine AI Quantitative Analyst
+![ValueLine AI Analyst](bet-gen/src/main/resources/images/chat_bot.png)
+*Interactive Gemini-powered analyst with real-time slip context, quick audit prompts, and streaming markdown responses.*
 
 ---
 
-## Quick Start Guide (No Coding Required)
+## AI Agent Skill (`SKILL.md`)
 
-Follow these steps to run the application directly without downloading the source code or using an IDE:
+ValueLine's quantitative engine is also packaged as a zero-dependency Python 3 skill in [`agensi-skill/valueline-football-analytics/`](agensi-skill/valueline-football-analytics/):
 
-### 1. Prerequisites & Download
-* Ensure you have **Java (JDK) 17 or newer** installed on your system.
-* Navigate to the **Releases** section on the right side of this repository and download the `bet-generator.jar` file.
-* Place the downloaded `.jar` file into a dedicated folder of your choice.
+```text
+agensi-skill/valueline-football-analytics/
+├── SKILL.md                  # Agent discovery manifest & execution workflow
+├── scripts/
+│   └── valueline_engine.py   # Zero-dependency Python 3 Poisson/EV/Slip CLI
+├── assets/
+│   └── stats.csv             # 170+ European clubs baseline dataset
+└── references/
+    └── methodology.md        # Mathematical formulas & risk profiles
+```
 
-### 2. API Configuration
-The application requires valid API keys to fetch live odds and power the AI Expert. In the same folder as the `.jar` file, create a text file named `application.properties` and paste the following lines, replacing the placeholders with your actual keys:
+Run standalone from CLI or load directly into Claude Code / Cursor / Agensi.io:
+
+```bash
+python3 agensi-skill/valueline-football-analytics/scripts/valueline_engine.py \
+  analyze --home "Liverpool" --away "Chelsea" --market-btts-odd 1.75
+```
+
+---
+
+## Quick Start (Desktop Application)
+
+### 1. Prerequisites
+* **Java (JDK) 21** (or 17+) installed on your system.
+* **Maven 3.9+** (if building from source).
+
+### 2. API Configuration (External & Git-Safe)
+Copy [`application.properties.example`](application.properties.example) to `application.properties` in the project directory (or `~/.valueline/application.properties` for `.app` bundle launches) and insert your own keys:
 
 ```properties
-bet.api.key=YOUR_THE_ODDS_API_KEY
+bet.api.key.v2=YOUR_THE_ODDS_API_KEY
 football.api.key=YOUR_RAPIDAPI_FOOTBALL_KEY
 gemini.api.key=YOUR_GOOGLE_GEMINI_KEY
 ```
-## API Keys
 
-- **The Odds API**: Obtain your key at https://the-odds-api.com
-- **API-Football**: Available via the RapidAPI platform
-- **Gemini AI**: Generate a free or paid key at https://aistudio.google.com
+*Never commit `application.properties` or embed API keys inside distributed `.jar` files. Environment variables (`BET_API_KEY_V2`, `FOOTBALL_API_KEY`, `GEMINI_API_KEY`) are also supported.*
 
----
+### 3. API Key Providers
+* **The Odds API** — https://the-odds-api.com
+* **API-Football** — via RapidAPI
+* **Google Gemini AI** — https://aistudio.google.com/apikey
 
-## Running the Application
-
-### macOS (Security Step Required)
-
-macOS automatically restricts `.jar` files downloaded from the internet. To bypass this, follow these steps:
-
-1. Open the **Terminal**.
-2. Navigate to your application folder:
-   ```bash
-   cd <your-folder>
-   ```
-
-3. Execute the following command to remove the quarantine attribute:
-
-   ```bash
-   xattr -cr bet-generator.jar
-   ```
-
-4. Launch the application or just double click on the icon:
-
-   ```bash
-   java -jar bet-generator.jar
-   ```
-
----
-
-### Windows & Linux
-
-Open your **Command Prompt (Windows)** or **Terminal (Linux)** in the application folder and run:
-
+### 4. Build & Run
 ```bash
-  java -jar bet-generator.jar
+mvn clean compile
+./run.sh
 ```
 
-On **Windows**, you can typically launch the app by **double-clicking the `.jar` file** if your Java environment is correctly configured.
+---
+
+## Core Quantitative Features
+
+* **8 European Competitions**: Premier League, La Liga, Serie A, Bundesliga, Ligue 1, UEFA Champions League, UEFA Europa League, and UEFA Conference League.
+* **Poisson + Historical BTTS Model**: Blends theoretical independent Poisson goal arrival probabilities (`70%`) with empirical club BTTS rates (`30%`).
+* **Fair Odds & Market Edge (`EV%`)**: Computes implied fair decimal odds (`1 / P(BTTS)`) against market prices to surface positive expected-value opportunities.
+* **Risk-Managed Slip Engine**: Choose between **Conservative** (`1.05`–`1.70`), **Balanced** (`1.05`–`2.20`), and **Aggressive** (`1.05`–`15.0`) profiles across `24H`, `3-Day`, or `7-Day` fixture windows.
+* **Smart Local Caching**: Caches league market feeds locally for 24 hours to minimize API token usage.
 
 ---
 
-## Core Features
-
-### Smart Coupon Engine
-* **Multi-League Support**: Analysis for EPL, La Liga, Serie A, Bundesliga, Ligue 1, and **UEFA Champions League**.
-* **Statistical Modeling**: Analyzes matches based on Win Rate, BTTS probability, and Expected Goals (xG).
-* **Risk Management**: Toggle between **SAFE**, **MEDIUM**, and **RISKY** strategy profiles.
-* **Odds Targeting**: Dynamically assembles coupons to reach a user-defined total odd target.
-
-### AI Expert Integration (Google Gemini)
-* **Interactive Consultation**: A built-in AI chatbot that reviews your generated coupons and provides professional betting advice.
-* **Modern UI**: Features a professional, streaming response interface similar to the web version of Gemini.
-
-### Performance & Caching
-* **Local Data Management**: Stores JSON responses in a secure directory (`~/.betaidashboard`) to minimize API latency and save token usage.
-* **Offline Access**: Allows for detailed analysis of previously downloaded data without an internet connection.
-
----
-
-## Technical Stack
-
-* **Language**: Java 17 (Modular System).
-* **Framework**: JavaFX 21 with custom CSS & **WebView** for AI rendering.
-* **Data Processing**: Jackson Databind for high-speed JSON parsing.
-* **Network**: Asynchronous `HttpClient` for real-time odds retrieval.
-
----
-
-## Installation & Setup
-
-1. **Get API Keys**:
-    * Odds data: [The Odds API](https://the-odds-api.com/)
-    * AI: [Google AI Studio](https://aistudio.google.com/)
-
-2. **Configuration**:
-   Create `src/main/resources/application.properties` (use `application.properties.example` as a template):
-   
-    ```properties
-    bet.api.key=YOUR_ODDS_API_KEY
-    football.api.key=YOUR_RAPIDAPI_KEY
-    gemini.api.key=YOUR_GEMINI_API_KEY
-    ```
+*Disclaimer: ValueLine provides statistical probability modeling and market analytics for informational purposes only and does not guarantee outcomes.*

@@ -46,5 +46,7 @@ team_ids_cache.json
 BetAIDashboard.app
 out
 
-# ignore file with api keys
+# ignore files with api keys & built jars
+application.properties
 bet-gen/src/main/resources/application.properties
+*.jar

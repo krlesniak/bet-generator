@@ -29,37 +29,31 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     headerBox.getStyleClass().add("coupon-header-box");
                     headerBox.setAlignment(Pos.CENTER_LEFT);
 
-                    Label bar = new Label("│");
-                    bar.setStyle("-fx-text-fill: #b91c1c; -fx-font-size: 16px; -fx-font-weight: 900;");
-
                     Label headerLabel = new Label(title);
                     headerLabel.getStyleClass().add("header-text");
 
-                    headerBox.getChildren().addAll(bar, headerLabel);
+                    headerBox.getChildren().add(headerLabel);
                     setGraphic(headerBox);
                     setText(null);
                 }
-                // --- SCORIFY BET SLIP CARD ---
+                // --- SMART SLIP MATCH CARD ---
                 else if (item.startsWith("BET_CARD:")) {
                     String content = item.replace("BET_CARD:", "");
                     String[] parts = content.split("\\|");
                     String fullInfo = parts[0];
                     String oddValue = (parts.length > 1) ? parts[1].trim() : "1.00";
 
-                    // Parse team names
                     int dateStart = fullInfo.indexOf("(");
                     String matchTeams = (dateStart != -1) ? fullInfo.substring(0, dateStart).trim() : fullInfo;
                     String[] teams = matchTeams.split(" vs ");
                     String homeTeam = teams[0].trim();
                     String awayTeam = (teams.length > 1) ? teams[1].trim() : "";
 
-                    // Parse date
                     String dateStr = "";
                     if (dateStart != -1 && fullInfo.indexOf(")") > dateStart) {
                         dateStr = fullInfo.substring(dateStart + 1, fullInfo.indexOf(")")).trim();
                     }
 
-                    // Parse pick & flags
                     String pickStr = "";
                     boolean isSuperSafe = fullInfo.contains("{super safe}");
                     boolean isHighGoals = fullInfo.contains("{high goals}");
@@ -73,7 +67,6 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                                 .trim();
                     }
 
-                    // Parse BTTS info
                     String bttsStr = "";
                     int bttsIndex = fullInfo.indexOf("[BTTS:");
                     if (bttsIndex != -1) {
@@ -83,45 +76,41 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                         }
                     }
 
-                    // Main card container (VBox in Scorify card anatomy)
-                    VBox card = new VBox(10);
+                    VBox card = new VBox(11);
                     card.getStyleClass().add("coupon-card");
 
-                    // 1. Top row: Centered Date/Time
-                    HBox topRow = new HBox();
+                    // 1. Top row: Centered Date with crisp vector calendar icon
+                    HBox topRow = new HBox(6);
                     topRow.setAlignment(Pos.CENTER);
-                    Label timeLabel = new Label(!dateStr.isEmpty() ? dateStr : "Upcoming Match");
+                    Label timeLabel = new Label(!dateStr.isEmpty() ? dateStr : "Upcoming Fixture");
                     timeLabel.getStyleClass().add("card-time-header");
-                    topRow.getChildren().add(timeLabel);
+                    topRow.getChildren().addAll(Icons.calendar(12, "#6F7583"), timeLabel);
 
-                    // 2. Middle row: Team 1 (Monogram + Name)  -- Vs --  Team 2 (Name + Monogram)
+                    // 2. Middle row: Home (Amber monogram)  VS  Away (Steel Blue monogram)
                     HBox matchRow = new HBox(12);
                     matchRow.setAlignment(Pos.CENTER);
 
-                    // Home side
-                    StackPane homeBadge = createTeamBadge(getTeamMonogram(homeTeam));
+                    StackPane homeBadge = createTeamBadge(getTeamMonogram(homeTeam), true);
                     Label homeLabel = new Label(homeTeam);
                     homeLabel.getStyleClass().add("card-team-name");
                     HBox homeBox = new HBox(10, homeBadge, homeLabel);
                     homeBox.setAlignment(Pos.CENTER_LEFT);
                     HBox.setHgrow(homeBox, Priority.ALWAYS);
 
-                    // Center Vs
-                    Label vsLabel = new Label("Vs");
+                    Label vsLabel = new Label("VS");
                     vsLabel.getStyleClass().add("card-vs");
 
-                    // Away side
                     Label awayLabel = new Label(awayTeam);
                     awayLabel.getStyleClass().add("card-team-name");
-                    StackPane awayBadge = createTeamBadge(getTeamMonogram(awayTeam));
+                    StackPane awayBadge = createTeamBadge(getTeamMonogram(awayTeam), false);
                     HBox awayBox = new HBox(10, awayLabel, awayBadge);
                     awayBox.setAlignment(Pos.CENTER_RIGHT);
                     HBox.setHgrow(awayBox, Priority.ALWAYS);
 
                     matchRow.getChildren().addAll(homeBox, vsLabel, awayBox);
 
-                    // 3. Bottom row: Pick badge + stats + odds chip
-                    HBox bottomRow = new HBox(10);
+                    // 3. Bottom row: Selection badge (steel blue) + BTTS pill + tag + Odds box (amber)
+                    HBox bottomRow = new HBox(8);
                     bottomRow.setAlignment(Pos.CENTER_LEFT);
 
                     if (!pickStr.isEmpty()) {
@@ -138,18 +127,17 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
 
                     if (isSuperSafe) {
                         Label safeTag = new Label("HIGH WIN-RATE");
-                        safeTag.getStyleClass().add("card-tag-badge");
+                        safeTag.getStyleClass().add("card-tag-safe");
                         bottomRow.getChildren().add(safeTag);
                     } else if (isHighGoals) {
                         Label goalsTag = new Label("HIGH GOALS");
-                        goalsTag.getStyleClass().add("card-tag-badge");
+                        goalsTag.getStyleClass().add("card-tag-goals");
                         bottomRow.getChildren().add(goalsTag);
                     }
 
                     Region spacer = new Region();
                     HBox.setHgrow(spacer, Priority.ALWAYS);
 
-                    // Odds Chip on Right
                     VBox oddBox = new VBox(1);
                     oddBox.getStyleClass().add("card-odd-box");
 
@@ -164,14 +152,12 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     bottomRow.getChildren().addAll(spacer, oddBox);
 
                     card.getChildren().addAll(topRow, matchRow, bottomRow);
-
-                    // Smooth hover transition
                     setupHoverAnimation(card);
 
                     setGraphic(card);
                     setText(null);
                 }
-                // --- SCORIFY BTTS ANALYSIS CARD ---
+                // --- BTTS MARKET SCANNER CARD ---
                 else if (item.startsWith("ANALYSIS_CARD:")) {
                     String raw = item.replace("ANALYSIS_CARD:", "").trim();
                     String[] parts = raw.split("\\|");
@@ -181,7 +167,6 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     String goalsPart = (parts.length > 2) ? parts[2].trim() : "Exp. Goals: 2.50";
                     String statusPart = (parts.length > 3) ? parts[3].trim() : "MEDIUM";
 
-                    // Extract date
                     String dateStr = "";
                     if (matchPart.startsWith("[")) {
                         int end = matchPart.indexOf("]");
@@ -191,65 +176,61 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                         }
                     }
 
-                    // Extract teams
                     String[] teams = matchPart.split(" vs ");
                     String homeTeam = teams[0].trim();
                     String awayTeam = (teams.length > 1) ? teams[1].trim() : "";
 
-                    // Extract BTTS percentage
                     int bttsPercent = 50;
                     try {
                         String numOnly = bttsPart.replaceAll("[^0-9]", "");
                         if (!numOnly.isEmpty()) bttsPercent = Integer.parseInt(numOnly);
                     } catch (Exception ignored) {}
 
-                    VBox card = new VBox(10);
+                    VBox card = new VBox(11);
                     card.getStyleClass().add("analysis-card");
 
-                    // Top row: Date
-                    HBox topRow = new HBox();
+                    HBox topRow = new HBox(6);
                     topRow.setAlignment(Pos.CENTER);
                     Label timeLabel = new Label(!dateStr.isEmpty() ? dateStr : "Match Analysis");
                     timeLabel.getStyleClass().add("card-time-header");
-                    topRow.getChildren().add(timeLabel);
+                    topRow.getChildren().addAll(Icons.calendar(12, "#6F7583"), timeLabel);
 
-                    // Matchup row
                     HBox matchRow = new HBox(12);
                     matchRow.setAlignment(Pos.CENTER);
 
-                    StackPane homeBadge = createTeamBadge(getTeamMonogram(homeTeam));
+                    StackPane homeBadge = createTeamBadge(getTeamMonogram(homeTeam), true);
                     Label homeLabel = new Label(homeTeam);
                     homeLabel.getStyleClass().add("card-team-name");
                     HBox homeBox = new HBox(10, homeBadge, homeLabel);
                     homeBox.setAlignment(Pos.CENTER_LEFT);
                     HBox.setHgrow(homeBox, Priority.ALWAYS);
 
-                    Label vsLabel = new Label("Vs");
+                    Label vsLabel = new Label("VS");
                     vsLabel.getStyleClass().add("card-vs");
 
                     Label awayLabel = new Label(awayTeam);
                     awayLabel.getStyleClass().add("card-team-name");
-                    StackPane awayBadge = createTeamBadge(getTeamMonogram(awayTeam));
+                    StackPane awayBadge = createTeamBadge(getTeamMonogram(awayTeam), false);
                     HBox awayBox = new HBox(10, awayLabel, awayBadge);
                     awayBox.setAlignment(Pos.CENTER_RIGHT);
                     HBox.setHgrow(awayBox, Priority.ALWAYS);
 
                     matchRow.getChildren().addAll(homeBox, vsLabel, awayBox);
 
-                    // Bottom analytics row
-                    HBox bottomRow = new HBox(12);
+                    HBox bottomRow = new HBox(10);
                     bottomRow.setAlignment(Pos.CENTER_LEFT);
 
                     Label bttsLabel = new Label("BTTS: " + bttsPercent + "%");
-                    bttsLabel.setStyle("-fx-text-fill: #f87171; -fx-font-weight: 800; -fx-font-size: 11px;");
+                    String bttsTextColor = bttsPercent >= 60 ? "#6EE7B7" : (bttsPercent <= 45 ? "#9BA1AE" : "#FCD34D");
+                    bttsLabel.setStyle("-fx-text-fill: " + bttsTextColor + "; -fx-font-weight: 800; -fx-font-size: 11px;");
 
                     StackPane miniBarBg = new StackPane();
-                    miniBarBg.setStyle("-fx-background-color: #1a0f12; -fx-background-radius: 3px; -fx-min-height: 5px; -fx-max-height: 5px; -fx-min-width: 90px; -fx-max-width: 90px;");
+                    miniBarBg.setStyle("-fx-background-color: #20232D; -fx-background-radius: 3px; -fx-min-height: 5px; -fx-max-height: 5px; -fx-min-width: 96px; -fx-max-width: 96px;");
 
                     Region fill = new Region();
-                    String barColor = bttsPercent >= 60 ? "#dc2626" : (bttsPercent <= 45 ? "#52525b" : "#d97706");
+                    String barColor = bttsPercent >= 60 ? "#34D399" : (bttsPercent <= 45 ? "#64748B" : "#E59150");
                     fill.setStyle("-fx-background-color: " + barColor + "; -fx-background-radius: 3px; -fx-min-height: 5px; -fx-max-height: 5px;");
-                    double barWidth = Math.max(6, (bttsPercent / 100.0) * 90);
+                    double barWidth = Math.max(6, (bttsPercent / 100.0) * 96);
                     fill.setMinWidth(barWidth);
                     fill.setMaxWidth(barWidth);
 
@@ -264,9 +245,9 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
 
                     String riskText = statusPart.toUpperCase();
                     String displayRisk = switch (riskText) {
-                        case "HIGH" -> "HIGH PROBABILITY";
-                        case "LOW" -> "LOW PROBABILITY";
-                        default -> "BALANCED";
+                        case "HIGH" -> "HIGH BTTS";
+                        case "LOW" -> "LOW BTTS";
+                        default -> "MODERATE";
                     };
 
                     Label riskBadge = new Label(displayRisk);
@@ -275,8 +256,6 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     bottomRow.getChildren().addAll(bttsLabel, miniBarBg, xgLabel, spacer, riskBadge);
 
                     card.getChildren().addAll(topRow, matchRow, bottomRow);
-
-                    // Smooth hover transition
                     setupHoverAnimation(card);
 
                     setGraphic(card);
@@ -287,12 +266,14 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                     boolean isInfo = item.startsWith("INFO:");
                     String message = item.replace(isInfo ? "INFO:" : "WARN:", "").trim();
 
-                    HBox statusBox = new HBox(12);
+                    HBox statusBox = new HBox(10);
                     statusBox.setAlignment(Pos.CENTER_LEFT);
                     statusBox.getStyleClass().add(isInfo ? "download-info" : "download-warn");
 
-                    Label tag = new Label(isInfo ? "[INFO]" : "[WARNING]");
-                    tag.setStyle(isInfo ? "-fx-text-fill: #f87171; -fx-font-weight: 900; -fx-font-size: 11px;" : "-fx-text-fill: #ef4444; -fx-font-weight: 900; -fx-font-size: 11px;");
+                    Label tag = new Label(isInfo ? "STATUS" : "NOTICE");
+                    tag.setStyle(isInfo
+                            ? "-fx-text-fill: #93C5FD; -fx-font-weight: 800; -fx-font-size: 10px; -fx-letter-spacing: 0.8px;"
+                            : "-fx-text-fill: #FCA5A5; -fx-font-weight: 800; -fx-font-size: 10px; -fx-letter-spacing: 0.8px;");
 
                     Label msgLabel = new Label(message);
                     msgLabel.getStyleClass().add("download-message-text");
@@ -305,17 +286,17 @@ public class MatchCell implements Callback<ListView<String>, ListCell<String>> {
                 else {
                     setGraphic(null);
                     setText(item);
-                    setStyle("-fx-text-fill: #a1a1aa; -fx-font-size: 12px; -fx-padding: 4 10;");
+                    setStyle("-fx-text-fill: #8A909E; -fx-font-size: 12px; -fx-padding: 4 10;");
                 }
             }
         };
     }
 
-    private static StackPane createTeamBadge(String monogram) {
+    public static StackPane createTeamBadge(String monogram, boolean isHome) {
         StackPane circle = new StackPane();
-        circle.getStyleClass().add("card-team-monogram");
+        circle.getStyleClass().add(isHome ? "card-team-monogram-home" : "card-team-monogram-away");
         Label l = new Label(monogram);
-        l.getStyleClass().add("card-team-monogram-label");
+        l.getStyleClass().add(isHome ? "card-team-monogram-home-label" : "card-team-monogram-away-label");
         circle.getChildren().add(l);
         return circle;
     }

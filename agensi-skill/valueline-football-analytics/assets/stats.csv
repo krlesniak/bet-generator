@@ -1,0 +1,210 @@
+TeamName,AvgTotalGoals,BTTS_Rate,WinRate
+
+# --- PREMIER LEAGUE ---
+Manchester United,3.1,0.58,0.42
+Manchester City,3.6,0.63,0.50
+Liverpool,3.8,0.63,0.50
+Arsenal,2.3,0.57,0.43
+Chelsea,3.3,0.65,0.45
+Tottenham Hotspur,3.4,0.60,0.40
+Newcastle United,3.2,0.55,0.45
+Brighton and Hove Albion,2.9,0.60,0.35
+Nottingham Forest,2.8,0.45,0.40
+Brentford,3.4,0.70,0.38
+Fulham,2.9,0.65,0.35
+Bournemouth,3.2,0.62,0.32
+Aston Villa,2.8,0.58,0.28
+Everton,2.4,0.40,0.28
+Crystal Palace,2.5,0.50,0.25
+West Ham United,3.1,0.65,0.22
+Sunderland,2.7,0.55,0.35
+Burnley,2.6,0.50,0.22
+Leicester City,2.8,0.55,0.15
+Ipswich Town,3.5,0.60,0.15
+Southampton,3.6,0.65,0.12
+Leeds United,2.7,0.55,0.10
+
+# --- SERIE A ---
+Inter Milan,3.0,0.27,0.64
+Napoli,2.4,0.45,0.64
+AC Milan,2.5,0.45,0.72
+Lazio,2.6,0.36,0.55
+Atalanta BC,2.6,0.64,0.27
+Como,2.6,0.45,0.55
+Juventus,2.1,0.55,0.45
+AS Roma,1.8,0.18,0.64
+Bologna,2.2,0.45,0.45
+Torino,2.5,0.45,0.27
+Fiorentina,2.4,0.64,0.18
+Sassuolo,2.6,0.55,0.27
+Udinese,2.1,0.45,0.45
+Hellas Verona,2.3,0.45,0.18
+Parma,2.0,0.45,0.27
+Cagliari,2.2,0.45,0.27
+Genoa,2.2,0.55,0.18
+Lecce,1.7,0.27,0.18
+Pisa,2.3,0.36,0.09
+Cremonese,2.4,0.60,0.18
+
+# --- LA LIGA  ---
+Barcelona,3.5,0.55,0.85
+Real Madrid,2.6,0.44,0.78
+Atlético Madrid,2.5,0.58,0.65
+Villarreal,2.8,0.50,0.62
+Athletic Bilbao,2.4,0.48,0.55
+Real Betis,2.3,0.60,0.50
+Real Sociedad,2.2,0.62,0.48
+Valencia,2.3,0.42,0.45
+Girona,2.7,0.58,0.38
+Sevilla,2.8,0.64,0.35
+Celta Vigo,2.3,0.68,0.32
+CA Osasuna,1.8,0.35,0.35
+Rayo Vallecano,2.2,0.45,0.41
+Getafe,1.6,0.32,0.28
+Espanyol,2.1,0.48,0.31
+Mallorca,2.2,0.45,0.28
+Alavés,2.0,0.45,0.25
+Levante,2.7,0.55,0.22
+Elche CF,1.9,0.45,0.18
+Real Oviedo,1.8,0.35,0.15
+
+# --- LEAGUE ONE ---
+Paris Saint Germain,3.2,0.38,0.88
+Marseille,3.4,0.65,0.68
+Lyon,2.9,0.58,0.62
+Lens,2.7,0.45,0.65
+Monaco,3.5,0.72,0.58
+Lille,3.1,0.55,0.60
+Nice,2.5,0.45,0.48
+Rennes,2.8,0.62,0.45
+Brest,3.0,0.68,0.42
+Strasbourg,2.9,0.58,0.48
+Toulouse,2.7,0.62,0.38
+Nantes,2.3,0.42,0.35
+Lorient,3.1,0.68,0.38
+Auxerre,2.4,0.48,0.32
+Le Havre,2.1,0.42,0.28
+Metz,2.6,0.48,0.25
+Angers,2.3,0.45,0.22
+Paris FC,2.9,0.68,0.31
+
+# --- BUNDESLIGA ---
+Bayern Munich,4.2,0.55,0.88
+Bayer Leverkusen,3.3,0.60,0.78
+Borussia Dortmund,3.2,0.65,0.70
+VFB Stuttgart,3.4,0.58,0.62
+RB Leipzig,3.1,0.52,0.65
+Eintracht Frankfurt,3.0,0.68,0.58
+TSG Hoffenheim,3.5,0.75,0.45
+VFL Wolfsburg,2.8,0.62,0.42
+SC Freiburg,2.5,0.55,0.48
+Werder Bremen,2.9,0.70,0.35
+Borussia Monchengladbach,3.2,0.64,0.32
+Union Berlin,2.4,0.45,0.40
+FSV Mainz 05,2.3,0.42,0.38
+Augsburg,2.8,0.58,0.32
+1.FC Köln,2.6,0.62,0.28
+FC St. Pauli,2.5,0.55,0.22
+Hamburger SV,2.7,0.60,0.25
+FC Heidenheim,2.4,0.48,0.28
+
+# --- CHAMPIONS LEAGUE ---
+# Portugal
+Benfica,2.42,0.81,0.44
+Sporting Lisbon,2.60,0.85,0.42
+
+# Netherlands
+Ajax,1.95,0.47,0.58
+PSV Eindhoven,3.11,0.78,0.62
+
+# Scandinavia & Denmark
+Bodø/Glimt,2.83,0.73,0.58
+FC Copenhagen,1.67,0.44,0.55
+
+# Belgium
+Club Brugge,1.81,0.62,0.52
+Union Saint-Gilloise,1.76,0.72,0.38
+
+# Turkey & Greece
+Galatasaray,2.22,0.72,0.50
+Olympiacos Piraeus,2.06,0.75,0.40
+
+# Eastern Europe & Asia
+Qarabağ,2.46,0.72,0.45
+FC Kairat,2.04,0.69,0.42
+Slavia Praha,2.20,0.83,0.44
+
+# Cyprus
+Pafos FC,2.10,0.70,0.45
+
+# Conference League and Europe League
+Braga,1.85,0.60,0.55
+Ferencváros TC,1.95,0.70,0.48
+Lyon,2.05,0.54,0.70
+Celta Vigo,1.45,0.42,0.58
+Midtjylland,1.90,0.65,0.55
+Nottingham Forest,1.30,0.38,0.50
+Freiburg,1.65,0.48,0.55
+Genk,1.85,0.58,0.60
+
+Real Betis,1.50,0.48,0.45
+Panathinaikos,1.70,0.62,0.42
+FC Porto,2.30,0.78,0.38
+Stuttgart,2.10,0.60,0.65
+Aston Villa,1.95,0.58,0.62
+Lille,1.75,0.55,0.50
+AS Roma,1.68,0.58,0.50
+Bologna,1.55,0.62,0.45
+
+Raków Częstochowa,1.45,0.58,0.42
+Fiorentina,1.92,0.60,0.55
+AEK Athens,1.85,0.65,0.40
+NK Celje,1.70,0.60,0.52
+Mainz 05,1.40,0.35,0.55
+Sigma Olomouc,1.55,0.45,0.50
+AEK Larnaca,1.60,0.55,0.48
+Crystal Palace,1.35,0.35,0.52
+
+Sparta Prague,2.20,0.75,0.55
+AZ Alkmaar,2.05,0.58,0.60
+Shakhtar Donetsk,2.15,0.72,0.45
+Lech Poznań,1.85,0.65,0.50
+Rayo Vallecano,1.30,0.38,0.45
+Samsunspor,1.45,0.45,0.50
+Strasbourg,1.50,0.40,0.55
+Rijeka,1.75,0.65,0.45
+
+Fragment kodu
+# --- WORLD CUP QUALIFIERS & INTERNATIONAL TEAMS (2026) ---
+# Format: TeamName,AvgGoals,WinRate,BTTS_Rate
+
+# UEFA (Europe)
+Poland,1.55,0.52,0.48
+France,2.10,0.75,0.50
+England,1.95,0.70,0.45
+Spain,2.05,0.72,0.42
+Germany,2.15,0.65,0.60
+Portugal,2.30,0.78,0.40
+Italy,1.40,0.55,0.38
+Netherlands,2.10,0.68,0.55
+
+# CONMEBOL (South America)
+Argentina,1.85,0.80,0.35
+Brazil,2.00,0.65,0.50
+Uruguay,1.65,0.60,0.45
+Colombia,1.50,0.55,0.42
+
+# CAF (Africa)
+Morocco,1.75,0.70,0.30
+Senegal,1.60,0.65,0.35
+Nigeria,1.80,0.58,0.52
+
+# AFC (Asia)
+Japan,2.40,0.82,0.40
+South Korea,1.90,0.70,0.45
+Australia,1.70,0.62,0.40
+
+# CONCACAF (North America)
+USA,1.85,0.60,0.55
+Mexico,1.60,0.55,0.50
+Canada,1.75,0.58,0.52

@@ -1,74 +1,86 @@
 /* ==========================================================================
-   BET GENERATOR - DARK CRIMSON & CARBON OBSIDIAN THEME
-   Base Stylesheet: Pure Carbon, Dark Crimson Ambient Aura & Refined Typography
+   VALUELINE - BASE STYLESHEET
+   Refined Dark Charcoal, Slate Neutrals & Muted Burnt Amber-Orange Accents
    ========================================================================== */
 
-/* --- ROOT APPLICATION CONFIGURATION --- */
+/* --- ROOT CANVAS --- */
 .root {
-    /* Subtle deep wine / dark crimson ambient aura at top, fading into pure carbon obsidian */
-    -fx-background-color: radial-gradient(center 50% -15%, radius 110%, #200a0e 0%, #120608 30%, #09090b 70%, #050507 100%);
+    /* Stepped neutral charcoal with ultra-subtle warm depth at the top */
+    -fx-background-color: linear-gradient(to bottom, #131418 0%, #0D0E12 45%, #0A0B0E 100%);
     -fx-font-family: "Inter Medium", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -fx-text-fill: #f4f4f5;
+    -fx-text-fill: #EDEDEF;
 }
 
 /* --- TOP HEADER BAR --- */
 .top-bar {
-    -fx-background-color: rgba(11, 9, 10, 0.85);
+    -fx-background-color: #111216;
     -fx-padding: 14 26;
-    -fx-border-color: rgba(45, 23, 27, 0.7);
+    -fx-border-color: #23262F;
     -fx-border-width: 0 0 1 0;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 16, 0, 0, 4);
+}
+
+.brand-logo-box {
+    -fx-background-color: linear-gradient(to bottom right, #231C18 0%, #17161B 100%);
+    -fx-border-color: rgba(217, 119, 54, 0.42);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+    -fx-alignment: CENTER;
 }
 
 .main-title {
-    -fx-font-size: 20px;
+    -fx-font-size: 19px;
     -fx-font-weight: 900;
-    -fx-text-fill: #ffffff;
-    -fx-letter-spacing: 1.2px;
+    -fx-text-fill: #F3F4F6;
+    -fx-letter-spacing: 1.6px;
 }
 
 .main-subtitle {
-    -fx-font-size: 11px;
+    -fx-font-size: 10.5px;
     -fx-font-weight: 600;
-    -fx-text-fill: #a1a1aa;
-    -fx-letter-spacing: 0.6px;
+    -fx-text-fill: #7B8190;
+    -fx-letter-spacing: 0.9px;
 }
 
 .brand-badge {
-    -fx-background-color: rgba(220, 38, 38, 0.12);
-    -fx-border-color: rgba(220, 38, 38, 0.35);
+    -fx-background-color: rgba(217, 119, 54, 0.14);
+    -fx-border-color: rgba(217, 119, 54, 0.35);
     -fx-border-width: 1;
     -fx-border-radius: 6;
     -fx-background-radius: 6;
     -fx-padding: 2 8;
-    -fx-text-fill: #f87171;
-    -fx-font-size: 10px;
+    -fx-text-fill: #E59150;
+    -fx-font-size: 9.5px;
     -fx-font-weight: 800;
-    -fx-letter-spacing: 0.8px;
+    -fx-letter-spacing: 1px;
 }
 
 .header-pill {
-    -fx-background-color: rgba(22, 16, 18, 0.8);
-    -fx-border-color: rgba(50, 26, 31, 0.7);
+    -fx-background-color: #171920;
+    -fx-border-color: #272A35;
     -fx-border-width: 1;
     -fx-border-radius: 20;
     -fx-background-radius: 20;
     -fx-padding: 5 14;
-    -fx-text-fill: #a1a1aa;
+    -fx-text-fill: #9BA1AE;
     -fx-font-size: 11px;
     -fx-font-weight: 700;
 }
 
 .live-dot {
-    -fx-text-fill: #ef4444;
-    -fx-font-size: 10px;
+    -fx-text-fill: #34D399;
+    -fx-font-size: 9px;
 }
 
 /* --- RESULTS LIST VIEW --- */
 .results-list {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
-    -fx-padding: 4 2 4 0;
+    -fx-padding: 2 2 4 0;
 }
 
 .results-list .virtual-flow {
@@ -80,15 +92,12 @@
     -fx-padding: 5 0;
 }
 
-.list-cell:selected {
-    -fx-background-color: transparent;
-}
-
+.list-cell:selected,
 .list-cell:focused {
     -fx-background-color: transparent;
 }
 
-/* --- SLEEK MINIMAL SCROLLBARS --- */
+/* --- MINIMALIST SCROLLBARS --- */
 .scroll-bar:vertical, .scroll-bar:horizontal {
     -fx-background-color: transparent;
 }
@@ -105,15 +114,17 @@
 }
 
 .scroll-bar .thumb {
-    -fx-background-color: rgba(185, 28, 28, 0.25);
+    -fx-background-color: rgba(148, 154, 170, 0.22);
     -fx-background-radius: 10px;
 }
 
 .scroll-bar .thumb:hover {
-    -fx-background-color: rgba(220, 38, 38, 0.55);
+    -fx-background-color: rgba(217, 119, 54, 0.55);
 }
 
-.scroll-bar .track, .scroll-bar .increment-button, .scroll-bar .decrement-button {
+.scroll-bar .track,
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
     -fx-background-color: transparent;
     -fx-shape: "";
     -fx-padding: 0;
@@ -121,7 +132,7 @@
 
 /* --- SEPARATORS --- */
 .separator .line {
-    -fx-border-color: rgba(45, 23, 27, 0.7);
+    -fx-border-color: #22252E;
     -fx-border-width: 1 0 0 0;
 }
 

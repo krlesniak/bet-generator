@@ -1,163 +1,204 @@
 /* ==========================================================================
-   BET GENERATOR - SIDEBAR STYLESHEET
-   Clean Controls, Preserved User Layout, Carbon Frosted Glass & Crimson Accents
+   VALUELINE - SIDEBAR STYLESHEET
+   Neutral Charcoal Panel, Precision Inputs, Horizon Pills & AI Analyst Card
    ========================================================================== */
 
 .sidebar {
-    -fx-background-color: rgba(13, 9, 11, 0.9);
-    -fx-border-color: rgba(45, 23, 27, 0.7);
+    -fx-background-color: #111216;
+    -fx-border-color: #23262F;
     -fx-border-width: 0 1 0 0;
-    -fx-padding: 24 20;
+    -fx-padding: 22 20;
 }
 
 .sidebar .label {
-    -fx-text-fill: #a1a1aa;
+    -fx-text-fill: #9BA1AE;
     -fx-font-size: 12px;
-    -fx-font-weight: 700;
+    -fx-font-weight: 600;
 }
 
 .sidebar-header {
-    -fx-font-size: 11px;
-    -fx-font-weight: 900;
-    -fx-text-fill: #f87171;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #7B8190;
     -fx-letter-spacing: 1.5px;
-    -fx-padding: 0 0 4 0;
 }
 
 .sidebar-section-title {
     -fx-font-size: 12px;
-    -fx-font-weight: 800;
-    -fx-text-fill: #f4f4f5;
-    -fx-letter-spacing: 0.5px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #DCDEE4;
+    -fx-letter-spacing: 0.3px;
 }
 
 /* --- INPUT FIELDS --- */
 .text-field {
-    -fx-background-color: #120e10;
-    -fx-background-radius: 10;
-    -fx-border-color: #2a171c;
-    -fx-border-radius: 10;
-    -fx-padding: 10 14;
-    -fx-text-fill: #ffffff;
+    -fx-background-color: #16181F;
+    -fx-background-radius: 9;
+    -fx-border-color: #282B36;
+    -fx-border-radius: 9;
+    -fx-padding: 10 13;
+    -fx-text-fill: #F3F4F6;
     -fx-font-size: 14px;
-    -fx-font-weight: 800;
-    -fx-prompt-text-fill: #52525b;
+    -fx-font-weight: 700;
+    -fx-prompt-text-fill: #5B606E;
 }
 
-.text-field:hover, .text-field:focused {
-    -fx-border-color: #dc2626;
-    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.25), 10, 0, 0, 0);
+.text-field:hover {
+    -fx-border-color: #3A3E4C;
 }
 
-/* --- QUICK PRESET CHIPS --- */
-.preset-chip {
-    -fx-background-color: #171013;
-    -fx-border-color: #2b171c;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-text-fill: #a1a1aa;
+.text-field:focused {
+    -fx-border-color: #D97736;
+    -fx-effect: dropshadow(gaussian, rgba(217, 119, 54, 0.22), 8, 0, 0, 0);
+}
+
+/* --- QUICK PRESET CHIPS & SEGMENTED HORIZON BUTTONS --- */
+.button.preset-chip {
+    -fx-background-color: #171920;
+    -fx-border-color: #272A35;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-text-fill: #9BA1AE;
     -fx-font-size: 11px;
-    -fx-font-weight: 800;
-    -fx-padding: 5 9;
+    -fx-font-weight: 700;
+    -fx-padding: 5 7;
     -fx-cursor: hand;
     -fx-background-insets: 0;
 }
 
-.preset-chip:hover {
-    -fx-background-color: #221217;
-    -fx-border-color: #dc2626;
-    -fx-text-fill: #fca5a5;
+.button.preset-chip:hover {
+    -fx-background-color: #20232C;
+    -fx-border-color: #4A4F60;
+    -fx-text-fill: #F3F4F6;
+}
+
+.button.horizon-chip {
+    -fx-background-color: #171920;
+    -fx-border-color: #272A35;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-text-fill: #8E94A2;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-padding: 6 10;
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+}
+
+.button.horizon-chip:hover {
+    -fx-background-color: #20232C;
+    -fx-text-fill: #EDEDEF;
+}
+
+.button.horizon-chip-active {
+    -fx-background-color: rgba(217, 119, 54, 0.16);
+    -fx-border-color: rgba(217, 119, 54, 0.55);
+    -fx-text-fill: #E59150;
 }
 
 /* --- COMBO BOX --- */
 .combo-box {
-    -fx-background-color: #120e10;
-    -fx-background-radius: 10;
-    -fx-border-color: #2a171c;
-    -fx-border-radius: 10;
+    -fx-background-color: #16181F;
+    -fx-background-radius: 9;
+    -fx-border-color: #282B36;
+    -fx-border-radius: 9;
     -fx-padding: 4 10;
     -fx-cursor: hand;
 }
 
 .combo-box .list-cell {
-    -fx-text-fill: #f4f4f5;
+    -fx-text-fill: #EDEDEF;
     -fx-font-size: 12px;
     -fx-font-weight: 700;
     -fx-background-color: transparent;
 }
 
-.combo-box:hover, .combo-box:focused {
-    -fx-border-color: #dc2626;
-    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.25), 10, 0, 0, 0);
+.combo-box:hover {
+    -fx-border-color: #3A3E4C;
+}
+
+.combo-box:focused {
+    -fx-border-color: #D97736;
+    -fx-effect: dropshadow(gaussian, rgba(217, 119, 54, 0.2), 8, 0, 0, 0);
 }
 
 .combo-box-popup .list-view {
-    -fx-background-color: #120e10;
-    -fx-border-color: #2a171c;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-background-color: #16181F;
+    -fx-border-color: #2E3240;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
     -fx-padding: 4;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.7), 16, 0, 0, 6);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.65), 16, 0, 0, 6);
 }
 
 .combo-box-popup .list-cell {
-    -fx-background-color: #120e10;
-    -fx-text-fill: #e4e4e7;
+    -fx-background-color: #16181F;
+    -fx-text-fill: #DCDEE4;
     -fx-font-weight: 600;
     -fx-padding: 8 12;
     -fx-background-radius: 6;
 }
 
 .combo-box-popup .list-cell:hover {
-    -fx-background-color: #221217;
-    -fx-text-fill: #fca5a5;
+    -fx-background-color: #222530;
+    -fx-text-fill: #E59150;
 }
 
-/* --- AI ADVISOR CARD (LUMIX AI INSPIRED) --- */
+/* --- AI ANALYST CARD (SUBTLE CHARCOAL WITH WARM AMBER ACCENT) --- */
 .ai-sidebar-card {
-    -fx-background-color: linear-gradient(to bottom right, #1d0f12 0%, #100b0d 100%);
-    -fx-border-color: rgba(220, 38, 38, 0.28);
+    -fx-background-color: linear-gradient(to bottom right, #1C1A1C 0%, #14151B 100%);
+    -fx-border-color: #2D2A30;
     -fx-border-width: 1;
-    -fx-border-radius: 14;
-    -fx-background-radius: 14;
+    -fx-border-radius: 13;
+    -fx-background-radius: 13;
     -fx-padding: 14;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 12, 0, 0, 2);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 12, 0, 0, 2);
 }
 
 .ai-sidebar-card:hover {
-    -fx-border-color: #dc2626;
-    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.25), 14, 0, 0, 2);
+    -fx-border-color: rgba(217, 119, 54, 0.5);
+}
+
+.ai-icon-well {
+    -fx-background-color: rgba(217, 119, 54, 0.14);
+    -fx-border-color: rgba(217, 119, 54, 0.3);
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-max-width: 34;
+    -fx-max-height: 34;
+    -fx-alignment: CENTER;
 }
 
 .ai-card-title {
-    -fx-font-size: 12px;
-    -fx-font-weight: 900;
-    -fx-text-fill: #f87171;
-    -fx-letter-spacing: 0.8px;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #F3F4F6;
+    -fx-letter-spacing: 0.3px;
 }
 
 .ai-card-subtitle {
     -fx-font-size: 11px;
     -fx-font-weight: 500;
-    -fx-text-fill: #a1a1aa;
+    -fx-text-fill: #8E94A2;
 }
 
 .ai-card-btn {
-    -fx-background-color: #221114;
-    -fx-border-color: rgba(220, 38, 38, 0.45);
+    -fx-background-color: #1E2028;
+    -fx-border-color: #303440;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
-    -fx-text-fill: #fca5a5;
-    -fx-font-size: 11px;
-    -fx-font-weight: 800;
+    -fx-text-fill: #EDEDEF;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 700;
     -fx-padding: 8 14;
     -fx-cursor: hand;
     -fx-background-insets: 0;
 }
 
 .ai-card-btn:hover {
-    -fx-background-color: #b91c1c;
-    -fx-text-fill: #ffffff;
-    -fx-border-color: #dc2626;
-    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.35), 10, 0, 0, 0);
+    -fx-background-color: #D97736;
+    -fx-border-color: #E59150;
+    -fx-text-fill: #FFFFFF;
 }

@@ -1,0 +1,4 @@
+# Copy this file to "application.properties" (ignored by git) and insert your own API keys
+bet.api.key.v2=YOUR_THE_ODDS_API_KEY
+football.api.key=YOUR_RAPIDAPI_FOOTBALL_KEY
+gemini.api.key=YOUR_GOOGLE_GEMINI_KEY
